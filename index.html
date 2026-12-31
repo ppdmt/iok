@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>IOK Digital</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b4a63">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IOK">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-apple.png">
+<script src="tetapan.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--biru:#0b4a63;--langit:#cdeaf6;--jingga:#f08c1a;--dakwat:#12303d;--lembut:#4c6672;--garis:#c9d8de;--kertas:#fff;--karat:#b23c17;--latar:#e6f4fa;--warna:#0b4a63}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--latar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%230b4a63' stroke-opacity='.085' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 34c10-6 20-6 28 0 8-6 18-6 28 0v30c-10-6-20-6-28 0-8-6-18-6-28 0zM50 34v30M140 26l34 34-8 8-34-34-4-12zM132 34l8-8M34 140h44v34H34zM42 164v-8M52 164v-14M62 164v-20M160 128l30 12-30 12-30-12zM142 146v14c10 8 26 8 36 0v-14M190 140v18M108 196a14 14 0 1 0 .1 0M108 203v7l5 4M100 92l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z'/%3E%3C/svg%3E");color:var(--dakwat);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font-size:32px;line-height:1.08;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;font-weight:700}
+h3{font-size:16px;font-weight:700}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border:0;border-radius:10px;padding:10px 18px;font-weight:600}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--jingga);outline-offset:2px}
+[hidden]{display:none!important}
+.lebar{max-width:760px;margin:0 auto;padding:0 16px}
+.atas{background:var(--biru);color:#fff}
+.atas .lebar{display:flex;align-items:center;gap:12px;padding-block:10px}
+.atas img{width:44px;height:44px;flex:none}
+.atas b{display:block;line-height:1.2}
+.atas span{font-size:14px;opacity:.88}
+.jalur{background:var(--langit);padding-block:26px}
+.jalur p{margin-top:8px;max-width:56ch}
+main{padding-bottom:120px}
+.isi{padding-top:22px;display:grid;gap:22px}
+.utama{background:var(--biru);color:#fff}
+.kedua{background:var(--langit);color:var(--biru)}
+.pautan{background:none;color:var(--biru);text-decoration:underline;padding-inline:4px;text-underline-offset:3px}
+.bahaya{color:var(--karat)}
+.medan{display:grid;gap:6px}
+.medan>label,.label{font-weight:600}
+.petua{font-size:14px;color:var(--lembut)}
+input[type=text],input[type=email],input[type=date],input[type=search],textarea{width:100%;min-height:48px;border:1.5px solid #8ba3ae;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px}
+input.kod{font-size:26px;font-weight:700;letter-spacing:.3em;text-align:center}input[readonly]{background:#eef4f7;border-color:var(--garis)}.saya{display:flex;gap:10px;align-items:center;justify-content:space-between}.saya>div{display:flex;gap:10px;align-items:center}.saya .ik{color:#1277a8}
+textarea{min-height:104px;resize:vertical}
+.hasil{border:1.5px solid var(--garis);border-radius:10px;max-height:290px;overflow:auto}
+.hasil button{display:block;width:100%;text-align:start;background:#fff;border-radius:0;font-weight:500;border-bottom:1px solid var(--garis)}
+.hasil button:hover{background:var(--langit)}
+.hasil small{color:var(--lembut);display:block}
+.hasil p{padding:12px}
+.terpilih{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--langit);border-radius:10px;padding:10px 6px 10px 14px}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.pilih2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.jawab{background:#fff;border:1.5px solid #8ba3ae}
+.jawab[aria-pressed=true]{background:var(--biru);border-color:var(--biru);color:#fff}
+.jawab.tidak[aria-pressed=true]{background:var(--karat);border-color:var(--karat)}
+.jawab.tb[aria-pressed=true]{background:var(--lembut);border-color:var(--lembut)}
+.kons{display:grid;gap:10px}
+.kons button{display:grid;grid-template-columns:44px 1fr 28px;gap:12px;align-items:center;text-align:start;background:#fff;border:1.5px solid #8ba3ae;padding:12px 14px;font-weight:500}
+.kons .no{font-size:32px;font-weight:800;line-height:1;color:var(--biru);text-align:center}
+.kons b{display:block;line-height:1.25}
+.kons small{font-size:14px;color:var(--lembut)}
+.kons .tanda{width:26px;height:26px;border:2px solid #8ba3ae;border-radius:7px;display:grid;place-items:center}
+.kons .tanda svg{visibility:hidden}
+.kons [aria-pressed=true]{background:var(--langit);border-color:var(--biru)}
+.kons [aria-pressed=true] .tanda{background:var(--biru);border-color:var(--biru)}
+.kons [aria-pressed=true] .tanda svg{visibility:visible}
+.tab{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--garis)}
+.tab .lebar{display:flex;gap:8px;overflow-x:auto;padding-block:8px}
+.tab button{flex:none;background:#fff;border:1.5px solid #8ba3ae;padding:4px 14px;min-height:44px;font-size:15px}
+.tab button[aria-current=true]{background:var(--biru);color:#fff;border-color:var(--biru)}
+.tab .siap{background:var(--langit);border-color:var(--langit)}
+.item{padding:16px 0;border-bottom:1px solid var(--garis);display:grid;gap:12px;scroll-margin-top:72px}
+.item .soal{display:grid;grid-template-columns:44px 1fr;gap:6px}
+.item .soal b{color:var(--biru)}
+.item .petua{display:block;margin-top:2px}
+.item.kurang{background:#fff0e0;margin-inline:-16px;padding-inline:16px}
+.item .pilih2.tiga{grid-template-columns:1fr 1fr 1.3fr}
+.item .jawab{padding-inline:8px}
+.bah{background:var(--langit);margin:18px -16px 0;padding:10px 16px}
+@media(min-width:640px){.item{grid-template-columns:1fr 230px;align-items:center}.item.lebar3{grid-template-columns:1fr 330px}.item.kurang,.bah{margin-inline:0;border-radius:8px}h1{font-size:38px}}
+.bawah{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--garis);z-index:3;padding-bottom:env(safe-area-inset-bottom)}
+.bawah .lebar{display:flex;gap:10px;align-items:center;padding-block:10px}
+.bawah .skor{flex:1;line-height:1.2}
+.bawah .skor b{font-size:20px;display:block;white-space:nowrap}@media(max-width:400px){.bawah button{padding-inline:13px}.bawah .skor b{font-size:17px}}
+.bawah .skor span{font-size:14px;color:var(--lembut)}
+.mesej{border-radius:10px;padding:12px 14px;background:#fff0e0;color:#6d2a0c}
+.bar{display:grid;gap:14px}
+.bar .rel{height:14px;background:var(--langit);border-radius:4px;overflow:hidden;margin-top:4px}
+.bar .rel i{display:block;height:100%;background:var(--biru)}
+.bar .t{display:flex;justify-content:space-between;gap:12px}
+.bar .t b{white-space:nowrap;flex:none}.terpilih button{flex:none}
+.besar{font-size:52px;line-height:1;font-weight:800;color:var(--biru);font-variant-numeric:tabular-nums}
+.rekod{border-bottom:1px solid var(--garis);padding:14px 0;display:grid;gap:8px}
+.rekod .t{display:flex;gap:10px;justify-content:space-between;align-items:start}
+.status{flex:none;font-size:14px;font-weight:600;border-radius:6px;padding:2px 8px;background:#fff0e0;color:#8a3a0c;white-space:nowrap}
+.status.ok{background:var(--langit);color:var(--biru)}
+.aksi{display:flex;flex-wrap:wrap;gap:10px}
+.senarai{margin:0;padding-inline-start:0;list-style:none}
+.senarai li{padding:8px 0;border-bottom:1px solid var(--garis);display:grid;grid-template-columns:44px 1fr;gap:6px}
+#cetakan{display:none}
+@media print{
+ @page{size:A4;margin:14mm}
+ body>*:not(#cetakan){display:none!important}
+ #cetakan{display:block;font:10pt/1.35 Arial,sans-serif;color:#000}
+ #cetakan h1{font-size:15pt;text-align:center;margin:0 0 10pt}#cetakan h2{font-size:11pt;margin:12pt 0 4pt;break-after:avoid}
+ #cetakan table{width:100%;border-collapse:collapse}#cetakan td,#cetakan th{border:.6pt solid #555;padding:3pt 5pt;text-align:left;vertical-align:top}
+ #cetakan tr{break-inside:avoid}#cetakan p{margin:5pt 0;white-space:pre-wrap}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.ik{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button .ik{vertical-align:-5px;margin-inline-end:8px}button .ik.hujung{margin-inline:8px 0}
+.atas img{width:50px;height:50px;background:#fff;border-radius:50%;padding:2px}
+.lebar.isi{background:#fff;border-radius:18px;margin-top:-22px;padding:22px 16px 24px;position:relative;box-shadow:0 8px 28px #0b4a6320}
+.jalur{position:relative;overflow:hidden;background:var(--warna);color:#fff;padding-block:24px 48px}
+.jalur .lebar{position:relative;display:flex;gap:14px;align-items:center}
+.jalur .lencana{flex:none;width:60px;height:60px;border-radius:16px;background:#fff;color:var(--warna);display:grid;place-items:center}
+.jalur .lencana .ik{width:36px;height:36px}
+.jalur>.ik{position:absolute;width:210px;height:210px;inset-inline-end:-34px;top:-24px;opacity:.13;stroke-width:1.3}
+.jalur h1{font-size:28px}
+.pemandangan{padding:22px 0 0;background:#a9def4;color:#0b3345}
+.pemandangan p{font-weight:500}
+.pemandangan .lebar{z-index:1}
+.pemandangan>svg{display:block;height:clamp(196px,32vw,310px);width:auto;aspect-ratio:3;position:relative;left:50%;transform:translateX(-50%);overflow:visible}
+.isian{padding-block:8px 24px!important}
+.medan>label,.label{display:flex;align-items:center;gap:8px}.medan>label .ik,.label .ik{color:#1277a8}
+.kons button{grid-template-columns:56px 1fr 28px;border-width:2px;border-color:var(--garis);border-radius:16px;min-height:80px}
+.kons .no{width:56px;height:56px;border-radius:14px;background:var(--w);color:#fff;display:grid;place-items:center}
+.kons .no .ik{width:32px;height:32px;margin:0}
+.kons [aria-pressed=true]{background:#fff;border-color:var(--w);box-shadow:inset 0 0 0 1px var(--w)}
+.kons [aria-pressed=true] .tanda{background:var(--w);border-color:var(--w)}
+.kons .tanda svg{width:16px}
+.item .soal b{color:var(--warna)}
+.tab button[aria-current=true]{background:var(--warna);border-color:var(--warna)}
+.tab .ik{width:18px;height:18px;margin-inline-end:6px;vertical-align:-4px}
+.jawab.ya[aria-pressed=true]{background:#0f7a5a;border-color:#0f7a5a}
+.bar .rel{height:16px;border-radius:8px}.bar .rel i{background:var(--w);border-radius:8px}
+.bar .t>span{display:flex;gap:8px;align-items:center}.bar .t .ik{color:var(--w)}
+@media(max-width:480px){.besar{font-size:38px;white-space:nowrap}.keputusan>div{flex-basis:150px!important}}.keputusan{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.keputusan .gelang{width:104px;height:104px;flex:none}
+.rekod .t>div{display:flex;gap:10px}.rekod .t .ik{color:#1277a8;margin-top:1px}
+select{font:inherit;color:inherit;min-height:48px;width:100%;border:1.5px solid #8ba3ae;border-radius:10px;padding:8px 12px;background:#fff;font-size:16px}
+.angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
+.angka div{background:var(--langit);border-radius:14px;padding:14px 16px}
+.angka b{display:block;font-size:30px;line-height:1.1;font-weight:800;color:var(--biru)}.angka small{font-size:16px;font-weight:600}
+#pasang{border:2px solid var(--langit);border-radius:14px;padding:14px;display:grid;gap:12px}#pasang>div{display:flex;gap:14px;align-items:center}#pasang img{border-radius:13px;flex:none}
+.seksyen{display:grid;gap:12px;padding-top:6px}
+.petunjuk{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.petunjuk i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:6px;vertical-align:-2px}
+.dwi{display:grid;grid-template-columns:78px 1fr 52px;gap:4px 10px;align-items:center;font-size:14px}.dwi b{text-align:end;font-size:15px}
+.dwi .rel{height:14px;margin:0;background:#eaf2f6}
+.bulan{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:150px;text-align:center;font-size:13px}
+.bulan div{display:flex;flex-direction:column;justify-content:flex-end}.bulan i{background:#1277a8;border-radius:4px 4px 0 0;display:block}.bulan span{border-top:1px solid #8ba3ae;color:var(--lembut);padding-top:3px}
+.baris{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;width:100%;text-align:start;background:#fff;border-radius:0;border-bottom:1px solid var(--garis);padding:12px 2px;font-weight:500}
+button.baris:hover{background:var(--langit)}.baris b{white-space:nowrap}.baris small{grid-column:1/-1;font-size:14px;color:var(--lembut)}
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600;color:var(--biru)}
+@media(min-width:640px){.lebar.isi{padding-inline:28px}.jalur h1{font-size:36px}.jalur .lencana{width:72px;height:72px}.item.kurang,.bah{margin-inline:-12px;padding-inline:12px}}
+@media(max-width:400px){.bawah .ik{display:none}}
+</style>
+</head>
+<body>
+<header class="atas"><div class="lebar"><img alt="" src="data:image/webp;base64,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"><div><b>Instrumen Operasi Kurikulum</b><span>Sektor Pembelajaran, PPD Melaka Tengah</span></div></div></header>
+<main id="skrin"><div class="lebar isi"><p>Memuatkan sistem…</p></div></main>
+<section id="cetakan" aria-hidden="true"></section>
+<script>
+{
+/* Semua panggilan ke Code.gs melalui fungsi ini: google.script.run dalam halaman Apps Script,
+   atau fetch ke URL_PELAYAN dalam aplikasi telefon. window.pelayanDemo hanya wujud dalam pratonton. */
+const dalamAppsScript = typeof google !== 'undefined' && !!google.script;
+// text/plain mengelakkan permintaan preflight CORS, yang tidak disokong oleh Apps Script.
+const hantarPos = (fungsi, hujah) => fetch(window.URL_PELAYAN, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fungsi, hujah }) }).then(j => j.json());
+const panggil = (fungsi, ...hujah) => new Promise((jadi, gagal) => {
+  const had = setTimeout(() => gagal(new Error('Tiada maklum balas daripada pelayan.')), 60000);
+  const siap = f => v => { clearTimeout(had); f(v); };
+  if (window.pelayanDemo) return setTimeout(() => siap(jadi)(window.pelayanDemo[fungsi](...hujah)), 250);
+  if (!dalamAppsScript) return hantarPos(fungsi, hujah).then(siap(jadi), siap(gagal));
+  google.script.run.withSuccessHandler(siap(jadi)).withFailureHandler(siap(gagal))[fungsi](...hujah);
+});
+const $ = s => document.querySelector(s);
+const skrin = $('#skrin');
+const e = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const stor = {
+  ambil(k, lalai) { try { return JSON.parse(localStorage.getItem('iok.' + k)) ?? lalai; } catch (x) { return lalai; } },
+  simpan(k, v) { try { localStorage.setItem('iok.' + k, JSON.stringify(v)); return true; } catch (x) { return false; } },
+  buang(k) { try { localStorage.removeItem('iok.' + k); } catch (x) {} }
+};
+const TB = 'Tidak berkenaan';
+const TIK = '<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" aria-hidden="true"><path d="m2.5 8.5 3.6 3.6 7.4-8"/></svg>';
+
+/* Ikon garis 24x24. K1 hingga K6 mewakili konstruk. */
+const IKON = {
+  K1: '<path d="M9 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="m8.5 13.5 2.5 2.5 4.5-5"/>',
+  K2: '<circle cx="12" cy="8" r="3"/><path d="M6.500 19.500c0-3.500 2.300-5.500 5.500-5.500s5.500 2 5.500 5.500"/><circle cx="4.800" cy="10" r="2"/><circle cx="19.200" cy="10" r="2"/><path d="M1.500 17.500c0-2 1.200-3.300 3-3.500M22.500 17.500c0-2-1.200-3.300-3-3.500"/>',
+  K3: '<path d="M4 3v17h17"/><path d="M8.500 16v-4M13 16V8M17.500 16V5"/>',
+  K4: '<rect x="3" y="3.500" width="18" height="12" rx="1.500"/><path d="M7 7.500h7M7 11h4M12 15.500V18M8 21l4-3 4 3"/>',
+  K5: '<circle cx="13" cy="4" r="1.800"/><path d="m10 21 2-6-2.500-2.500L11 8l3 2.500 3 1M12 15l3 2 1 4M11 8 7.500 9.500 6.500 13"/>',
+  K6: '<circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l3.500 2.500"/>',
+  sekolah: '<path d="M3 21V11l9-5 9 5v10zM12 6V2h4v2h-4"/><path d="M10 21v-5h4v5M6.500 14h1M16.500 14h1"/>',
+  orang: '<circle cx="12" cy="8" r="4"/><path d="M4.500 21c0-4.500 3-7 7.500-7s7.500 2.500 7.500 7"/>',
+  kerja: '<rect x="3" y="7.500" width="18" height="12" rx="1.500"/><path d="M9 7.500V5h6v2.500M3 12.500h18"/>',
+  lokasi: '<path d="M12 21.500s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.500"/>',
+  kalendar: '<rect x="3.500" y="5" width="17" height="15.500" rx="1.500"/><path d="M3.500 10h17M8 2.500V7M16 2.500V7"/>',
+  dunia: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',
+  emel: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.500 7 8.500 6.500L20.500 7"/>',
+  kunci: '<circle cx="8" cy="15" r="4.500"/><path d="m11.500 11.500 8-8M16 7l3 3"/>',
+  analisis: '<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15.500 2.800A9 9 0 0 1 21.200 8.500h-5.700z"/>',
+  tambah: '<path d="M12 5v14M5 12h14"/>', kanan: '<path d="M5 12h14M13 6l6 6-6 6"/>', kiri: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  rumah: '<path d="m3 11.500 9-8 9 8M5.500 9.500V20.500h13V9.500"/>', hantar: '<path d="M21.500 2.500 2.500 10l7.500 3.500 3.500 8zM21.500 2.500 10 13.500"/>',
+  cetak: '<path d="M7 8V3h10v5M7 17H3.500V8.500h17V17H17"/><path d="M7 14h10v7H7z"/>', pensel: '<path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/>',
+  senarai: '<path d="M9 6h12M9 12h12M9 18h12"/><path d="m3 6 1 1 2-2.500M3 12l1 1 2-2.500M3 18l1 1 2-2.500"/>', siap: '<circle cx="12" cy="12" r="9"/><path d="m7.500 12.500 3 3 6-7"/>'
+};
+const ikon = (n, kelas) => `<svg class="ik ${kelas || ''}" viewBox="0 0 24 24" aria-hidden="true">${IKON[n]}</svg>`;
+const WARNA = { 1: '#1277a8', 2: '#c2560a', 3: '#6455b5', 4: '#0c7a70', 5: '#b83a66', 6: '#8a5d00' };
+const pokok = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-4 0V-34H4V0z" fill="#8a5a34"/><circle cy="-52" r="27" fill="#2f9468"/><path d="M8-77.800A27 27 0 0 1-14-29 30 30 0 0 0 8-77.800z" fill="#227a55"/></g>`;
+const awan = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0h92a17 17 0 0 0-6-33 27 27 0 0 0-50-9A21 21 0 0 0 9-24 13 13 0 0 0 0 0z" fill="#fff"/>`;
+const tingkap = (x, y, n) => Array.from({ length: n }, (_, i) => `<g transform="translate(${x + i * 34} ${y})"><path d="M0 0h22v24H0z" fill="#2b7fa6"/><path d="M0 24 22 0H0z" fill="#8fd3ee"/><path d="M-2 24h26v4H-2z" fill="#fff"/></g>`).join('');
+const PEMANDANGAN = `<svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#a9def4"/><stop offset="1" stop-color="#ffe9cf"/></linearGradient></defs>
+  <path fill="url(#gl)" d="M-900 0h2700v300H-900z"/><circle cx="640" cy="92" r="40" fill="#ffc043"/><circle cx="640" cy="92" r="58" fill="#ffc043" opacity=".25"/>
+  ${awan(180, 96, .9)}${awan(690, 74, .8)}${awan(20, 100, .7)}
+  <path d="M-900 300v-86q230-70 450-20t450 20q120-84 260-30t270-16 370 20q230-60 450-10t450 0v122z" fill="#9ccfc0"/><path d="M-900 300v-70q230-50 450-16t450 22q200-54 430-20t470-14q230-40 450 0t450 10v88z" fill="#6fb893"/>
+  ${awan(-330, 92, 1)}${awan(1080, 100, 1.1)}${pokok(-60, 256, 1)}${pokok(-250, 256, 1.3)}${pokok(980, 256, 1.1)}${pokok(1160, 256, 1.4)}${pokok(262, 240, .95)}${pokok(640, 240, 1)}${pokok(120, 246, 1.200)}${pokok(790, 246, 1.300)}
+  <path d="M300 146h300v98H300z" fill="#fff4e2"/><path d="M516 146h84v98h-84z" fill="#f3dcbd"/><path d="M288 130h324l12 18H276z" fill="#d9661a"/><path d="M288 130h324l4 6H284z" fill="#f0953f"/>
+  <path d="M404 98h92v146h-92z" fill="#fffaf0"/><path d="M470 98h26v146h-26z" fill="#f3dcbd"/><path d="m392 100 58-40 58 40z" fill="#f08c1a"/><path d="m450 60 58 40h-26z" fill="#c9590f"/>
+  <circle cx="450" cy="118" r="13" fill="#0b4a63"/><circle cx="450" cy="118" r="10" fill="#fff"/><path d="M450 111v7l5 3" fill="none" stroke="#0b4a63" stroke-width="2.200" stroke-linecap="round"/>
+  <path d="M434 244v-54a16 16 0 0 1 32 0v54z" fill="#0b4a63"/><path d="M450 174v70" stroke="#8fd3ee" stroke-width="2"/><path d="M420 146h60v7h-60z" fill="#0b4a63"/>
+  ${tingkap(312, 160, 3)}${tingkap(312, 200, 3)}${tingkap(510, 160, 3)}${tingkap(510, 200, 3)}
+  <path d="M450 60V18" stroke="#5c6f78" stroke-width="3"/><path d="M451 19q14-7 26 0t24 0v19q-12 7-24 0t-26 0z" fill="#e2572b"/>
+  <path d="M-900 300v-48h900q230-22 450-10t450 0h900v58z" fill="#3f9e74"/><path d="M432 243h36l70 57H362z" fill="#f6dcb4"/>
+</svg>`;
+
+let token = stor.ambil('token', '');
+let data = null;                       // konstruk, sekolah dan pegawai daripada pelayan
+let rekod = stor.ambil('rekod', []);   // draf dan rekod yang dihantar dari peranti ini
+let r = null;                          // rekod yang sedang diisi
+let konstrukKini = 0;
+let sedangHantar = false;
+
+const hariIni = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const tarikhMs = t => t ? t.split('-').reverse().join('/') : '';
+const nombor = n => Number(n).toLocaleString('ms-MY', { maximumFractionDigits: 2 });
+const uuid = () => Array.from(crypto.getRandomValues(new Uint8Array(18)), b => b.toString(16).padStart(2, '0')).join('');
+const itemK = k => k.bahagian.flatMap(b => b.item);
+const sekolahR = x => data.sekolah.find(s => s.kod === x.kodSekolah);
+const profil = x => ({ menengah: (sekolahR(x) || {}).peringkat === 'Menengah', dlp: x.dlp === true });
+const berkenaan = (i, p) => i[3] === 'DLP' ? p.dlp : i[3] === 'MENENGAH' ? p.menengah : true;
+const pilihan = () => data.konstruk.filter(k => r.konstruk.includes(k.no));
+const kurang = k => itemK(k).filter(i => berkenaan(i, profil(r)) && !r.jawapan[i[0]]);
+
+/* Formula sama seperti kiraSkor_ dalam Code.gs. Skor yang disimpan dikira semula oleh pelayan. */
+function kiraSkor(x) {
+  const p = profil(x);
+  const senarai = data.konstruk.filter(k => x.konstruk.includes(k.no)).map(k => {
+    const semua = itemK(k);
+    const kira = semua.filter(i => berkenaan(i, p) && x.jawapan[i[0]] !== TB);
+    const ya = kira.filter(i => x.jawapan[i[0]] === 'Ya').length;
+    let penyebut = kira.length;
+    if (data.kaedah === 'BORANG') penyebut = k.no === 3 && !p.menengah ? 7 : semua.length;
+    return { no: k.no, ya, penyebut, wajaran: k.wajaran, skor: Math.round(ya / penyebut * k.wajaran * 100) / 100 };
+  });
+  const tambah = m => Math.round(senarai.reduce((a, s) => a + s[m], 0) * 100) / 100;
+  return { senarai, jumlah: tambah('skor'), maksimum: tambah('wajaran') };
+}
+
+function simpanDraf() {
+  if (!r) return true;
+  r.dikemas = Date.now();
+  rekod = [r, ...rekod.filter(x => x.kunci !== r.kunci)];
+  return stor.simpan('rekod', rekod);
+}
+function ubah() { r.status = 'draf'; simpanDraf(); }
+function papar(html, sauh) {
+  skrin.innerHTML = html;
+  if (sauh) sauh.scrollIntoView(); else window.scrollTo(0, 0);
+}
+const jalur = (tajuk, teks, gambar, warna) => gambar === 'pemandangan'
+  ? `<div class="jalur pemandangan"><div class="lebar"><div><h1>${tajuk}</h1><p>${teks}</p></div></div>${PEMANDANGAN}</div>`
+  : `<div class="jalur"${warna ? ` style="--warna:${warna}"` : ''}>${ikon(gambar)}<div class="lebar"><span class="lencana">${ikon(gambar)}</span><div><h1>${tajuk}</h1>${teks ? `<p>${teks}</p>` : ''}</div></div></div>`;
+const bawah = html => `<div class="bawah"><div class="lebar">${html}</div></div>`;
+
+/* ---------- Log masuk ---------- */
+const MAKLUM_TALIAN = 'Tidak dapat menghubungi sistem. Semak sambungan internet dan cuba lagi.';
+function skrinMasuk(mesej, seterusnya) {
+  papar(jalur('Log masuk', 'Gunakan e-mel anda yang telah didaftarkan oleh pentadbir sistem.', 'pemandangan') + `
+  <form class="lebar isi" id="borangMasuk">
+    ${mesej ? `<p class="mesej" role="alert">${e(mesej)}</p>` : ''}
+    <div class="medan"><label for="emel">${ikon('emel')}E-mel</label><input type="email" id="emel" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nama@moe.gov.my" value="${e(stor.ambil('emel', ''))}" required></div>
+    <button class="utama" id="masuk">Log masuk${ikon('kanan', 'hujung')}</button>
+  </form>`);
+  $('#borangMasuk').onsubmit = async ev => {
+    ev.preventDefault();
+    const b = $('#masuk'), emel = $('#emel').value.trim().toLowerCase(); b.disabled = true; b.textContent = 'Menyemak…';
+    stor.simpan('emel', emel);
+    try {
+      const j = await panggil('mintaMasuk', emel);
+      if (!j.ok) return skrinMasuk(j.mesej, seterusnya);
+      if (j.perluKod) return skrinKod(emel, '', seterusnya);
+      await selesaiMasuk(j.token, seterusnya);
+    } catch (x) { skrinMasuk(MAKLUM_TALIAN, seterusnya); }
+  };
+}
+function skrinKod(emel, mesej, seterusnya) {
+  papar(jalur('Semak e-mel anda', `Kod 6 digit telah dihantar kepada ${e(emel)}.`, 'pemandangan') + `
+  <form class="lebar isi" id="borangKod">
+    ${mesej ? `<p class="mesej" role="alert">${e(mesej)}</p>` : ''}
+    <div class="medan"><label for="kod">${ikon('kunci')}Kod pengesahan</label><input type="text" id="kod" class="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required><span class="petua">Kod sah selama 10 minit. Semak folder spam jika kod tidak diterima.</span></div>
+    <button class="utama" id="sahkan">Sahkan</button>
+    <button type="button" class="pautan" id="semula">Tukar e-mel atau minta kod baharu</button>
+  </form>`);
+  $('#kod').focus();
+  $('#semula').onclick = () => skrinMasuk('', seterusnya);
+  $('#borangKod').onsubmit = async ev => {
+    ev.preventDefault();
+    const b = $('#sahkan'), kod = $('#kod').value; b.disabled = true; b.textContent = 'Menyemak…';
+    try {
+      const j = await panggil('sahkanKod', emel, kod);
+      if (j.tamat) return skrinMasuk(j.mesej, seterusnya);
+      if (!j.ok) return skrinKod(emel, j.mesej, seterusnya);
+      await selesaiMasuk(j.token, seterusnya);
+    } catch (x) { skrinKod(emel, MAKLUM_TALIAN, seterusnya); }
+  };
+}
+async function selesaiMasuk(t, seterusnya) {
+  token = t; stor.simpan('token', token);
+  // Jika pegawai lain yang log masuk, rekod yang sedang diisi tidak disambung atas namanya.
+  await muat(() => { if (seterusnya && !(r && !milikSaya(r))) seterusnya(); else skrinUtama(); });
+}
+function logKeluar() {
+  token = ''; data = null; r = null;
+  stor.buang('token'); stor.buang('data'); stor.buang('pegawai');
+  skrinMasuk();
+}
+const milikSaya = x => !x.emel || x.emel === data.saya.emel;
+async function muat(seterusnya) {
+  // Buka terus dengan data yang disimpan supaya borang boleh digunakan tanpa internet, kemudian segarkan.
+  let lama = seterusnya ? null : stor.ambil('data', null);
+  if (lama && !lama.saya) lama = null;
+  if (lama) { data = lama; skrinUtama(); }
+  try {
+    const j = await panggil('dapatkanData', token);
+    if (!j.ok) { if (!lama || $('#baharu')) skrinMasuk(j.mesej || '', seterusnya); return; }
+    data = j; stor.simpan('data', j);
+    if (!lama) (seterusnya || skrinUtama)();
+  } catch (x) { if (!lama) throw x; }
+}
+
+/* ---------- Pemasangan aplikasi ---------- */
+let gesaanPasang = null;
+const sudahDipasang = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function paparPasang() {
+  const k = $('#pasang'); if (!k) return;
+  k.hidden = !window.URL_PELAYAN || sudahDipasang();
+  if (k.hidden) return;
+  k.innerHTML = `<div><img src="ikon-192.png" alt="" width="56" height="56"><div><b>Pasang aplikasi IOK</b><p class="petua">${gesaanPasang ? 'Buka terus dari skrin utama, walaupun tanpa internet.' : iOS ? 'Dalam Safari, tekan butang Share, kemudian Add to Home Screen.' : 'Buka menu pelayar (⋮), kemudian pilih Install app atau Add to Home screen.'}</p></div></div>${gesaanPasang ? '<button class="utama" id="butangPasang">Pasang</button>' : ''}`;
+  if (gesaanPasang) $('#butangPasang').onclick = async () => { const g = gesaanPasang; gesaanPasang = null; g.prompt(); await g.userChoice; paparPasang(); };
+}
+window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); gesaanPasang = ev; paparPasang(); });
+window.addEventListener('appinstalled', () => { gesaanPasang = null; const k = $('#pasang'); if (k) k.hidden = true; });
+if (window.URL_PELAYAN && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---------- Halaman utama ---------- */
+function skrinUtama() {
+  r = null;
+  const punya = rekod.filter(milikSaya), draf = punya.filter(x => x.status !== 'dihantar'), hantar = punya.filter(x => x.status === 'dihantar');
+  const kad = x => {
+    const s = sekolahR(x);
+    return `<div class="rekod"><div class="t"><div>${ikon('sekolah')}<div><b>${e(s ? s.nama : 'Sekolah belum dipilih')}</b><div class="petua">${e(tarikhMs(x.tarikh))}${x.konstruk.length ? ' · Konstruk ' + x.konstruk.join(', ') : ''}${x.id ? ' · ' + e(x.id) : ''}</div></div></div>
+      <span class="status ${x.status === 'dihantar' ? 'ok' : ''}">${x.status === 'dihantar' ? 'Dihantar' : 'Belum dihantar'}</span></div>
+      <div class="aksi"><button class="kedua" data-buka="${e(x.kunci)}">${x.status === 'dihantar' ? 'Lihat' : 'Sambung'}</button><button class="pautan bahaya" data-buang="${e(x.kunci)}">Buang daripada peranti</button></div></div>`;
+  };
+  papar(jalur('Kunjung bimbing sekolah', 'Pilih sekolah, pilih konstruk yang hendak digunakan, kemudian jawab setiap item.', 'pemandangan') + `
+  <div class="lebar isi">
+    <div class="saya"><div>${ikon('orang')}<div><b>${e(data.saya.nama)}</b><div class="petua">${e(data.saya.emel)}</div></div></div><button class="pautan" id="keluar">Log keluar</button></div>
+    <button class="utama" id="baharu">${ikon('tambah')}Isi IOK baharu</button>
+    <button class="kedua" id="analisis">${ikon('analisis')}Analisis bimbingan</button>
+    <div id="pasang" hidden></div>
+    ${draf.length ? `<section><h2>Belum dihantar</h2>${draf.map(kad).join('')}</section>` : ''}
+    ${hantar.length ? `<section><h2>Sudah dihantar dari peranti ini</h2>${hantar.map(kad).join('')}</section>` : ''}
+    ${punya.length ? '' : '<p class="petua">Draf dan rekod yang anda hantar dari peranti ini akan disenaraikan di sini.</p>'}
+  </div>`);
+  paparPasang();
+  $('#keluar').onclick = logKeluar;
+  $('#analisis').onclick = () => bukaAnalisis();
+  $('#baharu').onclick = () => {
+    const a = stor.ambil('pegawai', {});
+    r = { kunci: uuid(), status: 'draf', tarikh: hariIni(), kodSekolah: '', dlp: null, emel: data.saya.emel, pegawai: data.saya.nama, jawatan: data.saya.jawatan || a.jawatan || '', tempat: a.tempat || 'PPD Melaka Tengah', konstruk: [], jawapan: {}, catatan: {}, fokus: {} };
+    skrinMaklumat();
+  };
+  skrin.querySelectorAll('[data-buka]').forEach(b => b.onclick = () => {
+    r = rekod.find(x => x.kunci === b.dataset.buka);
+    if (r.status === 'dihantar') skrinSelesai(); else if (!sekolahR(r) || r.dlp === null) skrinMaklumat(); else if (!r.konstruk.length) skrinKonstruk(); else skrinSemak();
+  });
+  skrin.querySelectorAll('[data-buang]').forEach(b => b.onclick = () => {
+    if (!b.dataset.pasti) { b.dataset.pasti = 1; b.textContent = 'Tekan sekali lagi untuk buang'; return; }
+    rekod = rekod.filter(x => x.kunci !== b.dataset.buang); stor.simpan('rekod', rekod); skrinUtama();
+  });
+}
+
+/* "sk", "smk" dan "sjkc" turut dipadankan kerana pegawai biasa menaip singkatan. */
+function padanSekolah(senarai, carian) {
+  const kata = carian.toLowerCase().split(/\s+/).filter(Boolean);
+  const teks = x => (x.kod + ' ' + x.nama + ' ' + x.nama.replace('SEKOLAH MENENGAH KEBANGSAAN', 'SMK').replace('SEKOLAH JENIS KEBANGSAAN (CINA)', 'SJKC SJK(C)').replace('SEKOLAH JENIS KEBANGSAAN (TAMIL)', 'SJKT SJK(T)').replace('SEKOLAH KEBANGSAAN', 'SK')).toLowerCase();
+  return kata.length ? senarai.filter(x => { const t = teks(x).split(/\s+/); return kata.every(k => t.some(w => w.startsWith(k) || w.replace(/[()]/g, '').startsWith(k))); }) : [];
+}
+
+/* ---------- 1. Maklumat ---------- */
+function skrinMaklumat(ralat) {
+  const s = sekolahR(r);
+  r.emel = data.saya.emel; r.pegawai = data.saya.nama;
+  papar(jalur('Maklumat sekolah dan pegawai', '', 'sekolah') + `
+  <form class="lebar isi" id="maklumat">
+    ${ralat ? `<p class="mesej" role="alert">${e(ralat)}</p>` : ''}
+    <div class="medan"><label for="cari">${ikon('sekolah')}Nama sekolah</label>
+      ${s ? `<div class="terpilih"><div><b>${e(s.nama)}</b><div class="petua">${e(s.kod)} · Sekolah ${s.peringkat === 'Menengah' ? 'menengah' : 'rendah'} · Daerah ${e(data.daerah)}</div></div><button type="button" class="pautan" id="tukar">Tukar</button></div>`
+      : `<input type="search" id="cari" placeholder="Taip nama atau kod sekolah" autocomplete="off"><div class="hasil" id="hasil"></div>`}</div>
+    <div class="medan"><span class="label" id="lDlp">${ikon('dunia')}Adakah sekolah ini melaksanakan DLP?</span>
+      <div class="pilih2" role="group" aria-labelledby="lDlp"><button type="button" class="jawab" data-dlp="1" aria-pressed="${r.dlp === true}">Ya</button><button type="button" class="jawab" data-dlp="0" aria-pressed="${r.dlp === false}">Tidak</button></div>
+      <span class="petua">Item khusus DLP dipaparkan jika jawapannya Ya.</span></div>
+    <div class="medan"><label for="pegawai">${ikon('orang')}Nama pegawai</label><input type="text" id="pegawai" value="${e(r.pegawai)}" readonly></div>
+    <div class="dua">
+      <div class="medan"><label for="jawatan">${ikon('kerja')}Jawatan</label><input type="text" id="jawatan" list="lJawatan" value="${e(r.jawatan)}" autocomplete="off"><datalist id="lJawatan">${data.jawatan.map(p => `<option value="${e(p)}">`).join('')}</datalist></div>
+      <div class="medan"><label for="tempat">${ikon('lokasi')}Tempat bertugas</label><input type="text" id="tempat" value="${e(r.tempat)}"></div>
+    </div>
+    <div class="medan"><label for="tarikh">${ikon('kalendar')}Tarikh kunjung bimbing</label><input type="date" id="tarikh" value="${e(r.tarikh)}"></div>
+  </form>` + bawah(`<button class="kedua" id="utama">${ikon('rumah')}Halaman utama</button><button class="utama" id="terus" style="flex:1">Pilih konstruk${ikon('kanan', 'hujung')}</button>`));
+  const ambil = () => { for (const m of ['jawatan', 'tempat', 'tarikh']) r[m] = $('#' + m).value.trim(); };
+  $('#maklumat').onsubmit = ev => ev.preventDefault();
+  $('#maklumat').oninput = ev => { if (ev.target.id !== 'cari') { ambil(); ubah(); } };
+  skrin.querySelectorAll('[data-dlp]').forEach(b => b.onclick = () => {
+    r.dlp = b.dataset.dlp === '1'; ubah();
+    skrin.querySelectorAll('[data-dlp]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  if (s) $('#tukar').onclick = () => { r.kodSekolah = ''; r.dlp = null; ubah(); skrinMaklumat(); $('#cari').focus(); };
+  else {
+    const senarai = () => {
+      const kata = $('#cari').value.trim(), padan = padanSekolah(data.sekolah, kata);
+      $('#hasil').innerHTML = padan.map(x => `<button type="button" data-kod="${e(x.kod)}">${e(x.nama)}<small>${e(x.kod)}</small></button>`).join('') || (kata.length ? '<p>Tiada sekolah yang sepadan. Pentadbir boleh menambahnya dalam tab Sekolah.</p>' : '');
+      $('#hasil').hidden = !kata.length;
+    };
+    $('#cari').oninput = senarai; senarai();
+    $('#hasil').onclick = ev => {
+      const b = ev.target.closest('[data-kod]'); if (!b) return;
+      ambil(); r.kodSekolah = b.dataset.kod;
+      const d = sekolahR(r).dlp; if (r.dlp === null && /^(ya|tidak)$/i.test(d)) r.dlp = /^ya$/i.test(d);
+      ubah(); skrinMaklumat();
+    };
+  }
+  $('#utama').onclick = skrinUtama;
+  $('#terus').onclick = () => {
+    ambil();
+    const salah = !sekolahR(r) ? 'Pilih sekolah daripada senarai.' : r.dlp === null ? 'Nyatakan sama ada sekolah melaksanakan DLP.' : !r.tarikh ? 'Isi tarikh kunjung bimbing.' : '';
+    if (salah) return skrinMaklumat(salah);
+    stor.simpan('pegawai', { jawatan: r.jawatan, tempat: r.tempat });
+    ubah(); skrinKonstruk();
+  };
+}
+
+/* ---------- 2. Pilih konstruk ---------- */
+function skrinKonstruk() {
+  const p = profil(r);
+  papar(jalur('Pilih konstruk yang hendak digunakan', e(sekolahR(r).nama), 'senarai') + `
+  <div class="lebar isi"><div class="aksi"><button class="kedua" id="semua">Pilih semua</button><button class="pautan" id="kosong">Kosongkan pilihan</button></div>
+  <div class="kons">${data.konstruk.map(k => `<button data-k="${k.no}" style="--w:${WARNA[k.no]}" aria-pressed="${r.konstruk.includes(k.no)}"><span class="no">${ikon('K' + k.no)}</span><span><b>${k.no}. ${e(k.nama)}</b><small>${itemK(k).filter(i => berkenaan(i, p)).length} item · ${k.wajaran} markah</small></span><span class="tanda">${TIK}</span></button>`).join('')}</div></div>`
+  + bawah('<button class="kedua" id="balik">Kembali</button><button class="utama" id="terus" style="flex:1"></button>'));
+  const segar = () => {
+    ubah();
+    skrin.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', r.konstruk.includes(+b.dataset.k)));
+    $('#terus').disabled = !r.konstruk.length;
+    $('#terus').textContent = r.konstruk.length ? `Mula mengisi ${r.konstruk.length} konstruk` : 'Pilih konstruk dahulu';
+  };
+  skrin.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+    const n = +b.dataset.k;
+    r.konstruk = (r.konstruk.includes(n) ? r.konstruk.filter(x => x !== n) : [...r.konstruk, n]).sort(); segar();
+  });
+  $('#semua').onclick = () => { r.konstruk = data.konstruk.map(k => k.no); segar(); };
+  $('#kosong').onclick = () => { r.konstruk = []; segar(); };
+  $('#balik').onclick = () => skrinMaklumat();
+  $('#terus').onclick = () => skrinIsi(r.konstruk[0]);
+  segar();
+}
+
+/* ---------- 3. Isi item ---------- */
+function skrinIsi(no, tandaKurang) {
+  konstrukKini = no;
+  const p = profil(r), k = data.konstruk[no - 1], ks = pilihan(), i = ks.indexOf(k), akhir = i === ks.length - 1;
+  const nota = no >= 5 ? 5 : no;                         // Konstruk 5 dan 6 berkongsi ruang catatan
+  const adaCatatan = no !== 5 || !r.konstruk.includes(6);
+  const pilih = it => it[4] === true ? ['Ya', 'Tidak', TB] : ['Ya', 'Tidak'];
+  papar(`<nav class="tab" style="--warna:${WARNA[no]}" aria-label="Konstruk"><div class="lebar">${ks.map(x => `<button data-ke="${x.no}" aria-current="${x === k}"></button>`).join('')}</div></nav>
+  ${jalur(`${no}. ${e(k.nama)}`, e(k.arahan), 'K' + no, WARNA[no])}
+  <div class="lebar isi isian" style="--warna:${WARNA[no]};display:block">
+    ${k.fokus ? `<div class="medan" style="padding-top:20px"><label for="fokus">${e(k.fokus)} (pilihan)</label><input type="text" id="fokus" value="${e(r.fokus[no])}"></div>` : ''}
+    ${k.bahagian.map(b => { const its = b.item.filter(it => berkenaan(it, p)); return its.length ? (b.tajuk ? `<h3 class="bah">${e(b.tajuk)}</h3>` : '') + its.map(it => `<div class="item ${it[4] ? 'lebar3' : ''}" data-item="${it[0]}"><div class="soal"><b>${it[0]}</b><div id="s${it[0]}">${e(it[1])}${it[2] ? `<span class="petua">${e(it[2])}</span>` : ''}</div></div>
+      <div class="pilih2 ${it[4] ? 'tiga' : ''}" role="group" aria-labelledby="s${it[0]}">${pilih(it).map(j => `<button class="jawab ${j === 'Ya' ? 'ya' : j === 'Tidak' ? 'tidak' : j === TB ? 'tb' : ''}" data-j="${j}" aria-pressed="${r.jawapan[it[0]] === j}">${j}</button>`).join('')}</div></div>`).join('') : ''; }).join('')}
+    ${adaCatatan ? `<div class="medan" style="padding-top:22px"><label for="catatan">${ikon('pensel')}Catatan Konstruk ${no === 6 && r.konstruk.includes(5) ? '5 dan 6' : no}</label><textarea id="catatan" maxlength="3000">${e(r.catatan[nota])}</textarea></div>` : ''}
+  </div>` + bawah(`<div class="skor" aria-live="polite"><b id="skor"></b><span id="baki"></span></div><button class="kedua" id="balik">Kembali</button><button class="utama" id="terus">${akhir ? 'Semak' : 'Seterusnya'}</button>`));
+  const segar = () => {
+    const s = kiraSkor(r).senarai.find(x => x.no === no), n = kurang(k).length;
+    $('#skor').textContent = `${nombor(s.skor)} / ${k.wajaran}`;
+    $('#baki').textContent = n ? `${n} belum dijawab` : 'Lengkap';
+    skrin.querySelectorAll('[data-ke]').forEach(b => {
+      const x = data.konstruk[b.dataset.ke - 1], j = itemK(x).filter(it => berkenaan(it, p)).length, b2 = kurang(x).length;
+      b.innerHTML = `${ikon('K' + x.no)}K${x.no} &nbsp;${j - b2}/${j}`; b.classList.toggle('siap', !b2); b.setAttribute('aria-label', `Konstruk ${x.no}, ${j - b2} daripada ${j} item dijawab`);
+    });
+  };
+  const tanda = () => skrin.querySelectorAll('.item').forEach(x => x.classList.toggle('kurang', !r.jawapan[x.dataset.item]));
+  skrin.querySelectorAll('.item').forEach(x => x.onclick = ev => {
+    const b = ev.target.closest('[data-j]'); if (!b) return;
+    const it = x.dataset.item;
+    if (r.jawapan[it] === b.dataset.j) delete r.jawapan[it]; else r.jawapan[it] = b.dataset.j;
+    x.querySelectorAll('[data-j]').forEach(y => y.setAttribute('aria-pressed', r.jawapan[it] === y.dataset.j));
+    if (r.jawapan[it]) x.classList.remove('kurang');
+    ubah(); segar();
+  });
+  if ($('#catatan')) $('#catatan').oninput = ev => { r.catatan[nota] = ev.target.value; ubah(); };
+  if ($('#fokus')) $('#fokus').oninput = ev => { r.fokus[no] = ev.target.value; ubah(); };
+  skrin.querySelectorAll('[data-ke]').forEach(b => b.onclick = () => skrinIsi(+b.dataset.ke));
+  $('#balik').onclick = () => i ? skrinIsi(ks[i - 1].no) : skrinKonstruk();
+  $('#terus').onclick = () => akhir ? skrinSemak() : skrinIsi(ks[i + 1].no);
+  segar();
+  $('[data-ke][aria-current=true]').parentNode.scrollLeft = Math.max(0, $('[data-ke][aria-current=true]').offsetLeft - 60);
+  if (tandaKurang) { tanda(); const x = $('.item.kurang'); if (x) x.scrollIntoView({ block: 'center' }); }
+}
+
+/* ---------- 4. Semak dan hantar ---------- */
+const barSkor = h => `<div class="bar">${h.senarai.map(s => `<div style="--w:${WARNA[s.no]}"><div class="t"><span>${ikon('K' + s.no)}${s.no}. ${e(data.konstruk[s.no - 1].nama)}</span><b>${nombor(s.skor)} / ${s.wajaran}</b></div><div class="rel"><i style="width:${s.skor / s.wajaran * 100}%"></i></div><span class="petua">${s.ya} daripada ${s.penyebut} item Ya</span></div>`).join('')}</div>`;
+const jumlahSkor = h => `<div class="keputusan"><svg class="gelang" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#cdeaf6" stroke-width="13"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f08c1a" stroke-width="13" pathLength="100" stroke-dasharray="${h.jumlah / h.maksimum * 100} 100" transform="rotate(-90 50 50)"/><text x="50" y="57" text-anchor="middle" font-size="20" font-weight="800" fill="#0b4a63">${Math.round(h.jumlah / h.maksimum * 100)}%</text></svg><div style="flex:1 1 200px"><div class="besar">${nombor(h.jumlah)} / ${h.maksimum}</div><p class="petua" style="margin-top:6px">Skor keseluruhan bagi konstruk yang dipilih</p></div></div>`;
+const jawabTidak = x => { const p = profil(x); return data.konstruk.filter(k => x.konstruk.includes(k.no)).flatMap(itemK).filter(i => berkenaan(i, p) && x.jawapan[i[0]] === 'Tidak'); };
+const senaraiTidak = x => { const t = jawabTidak(x); return t.length ? `<section><h2>Perkara yang belum dipatuhi (${t.length})</h2><ul class="senarai">${t.map(i => `<li><b>${i[0]}</b><span>${e(i[1])}</span></li>`).join('')}</ul></section>` : ''; };
+
+function skrinSemak(ralat) {
+  const belum = pilihan().filter(k => kurang(k).length), h = kiraSkor(r), s = sekolahR(r);
+  papar(jalur('Semak sebelum hantar', `${e(s.nama)}<br>${e(tarikhMs(r.tarikh))} · ${e(r.pegawai)}`, 'pensel') + `
+  <div class="lebar isi">
+    ${ralat ? `<p class="mesej" role="alert">${e(ralat)}</p>` : ''}
+    ${belum.length ? `<div class="mesej"><b>Ada item yang belum dijawab.</b><div class="aksi" style="margin-top:8px">${belum.map(k => `<button class="kedua" data-ke="${k.no}">Konstruk ${k.no}: ${kurang(k).length} item</button>`).join('')}</div></div>` : jumlahSkor(h)}
+    ${barSkor(h)}
+    ${senaraiTidak(r)}
+    <div class="aksi"><button class="pautan" id="ubahM">Ubah maklumat kunjungan</button><button class="pautan" id="ubahK">Ubah pilihan konstruk</button><button class="pautan" id="simpan">Simpan draf dan keluar</button></div>
+  </div>` + bawah(`<button class="kedua" id="balik">Kembali</button><button class="utama" id="hantar" style="flex:1" ${belum.length ? 'disabled' : ''}>${ikon('hantar')}${r.id ? 'Hantar pembetulan' : 'Hantar'}</button>`));
+  skrin.querySelectorAll('[data-ke]').forEach(b => b.onclick = () => skrinIsi(+b.dataset.ke, true));
+  $('#ubahM').onclick = () => skrinMaklumat(); $('#ubahK').onclick = skrinKonstruk; $('#simpan').onclick = skrinUtama;
+  $('#balik').onclick = () => skrinIsi(r.konstruk[r.konstruk.length - 1]);
+  $('#hantar').onclick = hantar;
+}
+async function hantar() {
+  if (sedangHantar) return;
+  sedangHantar = true;
+  skrin.querySelectorAll('button').forEach(b => b.disabled = true); $('#hantar').textContent = 'Menghantar…';
+  const x = r;
+  try {
+    const j = await panggil('simpanRekod', token, { kunci: x.kunci, tarikh: x.tarikh, kodSekolah: x.kodSekolah, dlp: x.dlp, jawatan: x.jawatan, tempat: x.tempat, konstruk: x.konstruk, jawapan: x.jawapan, catatan: x.catatan, fokus: x.fokus });
+    if (j.sesiTamat) return skrinMasuk('Sesi anda sudah tamat. Log masuk semula; jawapan anda masih tersimpan.', () => skrinSemak());
+    if (!j.ok) return skrinSemak(j.mesej);
+    x.id = j.id; x.status = 'dihantar'; simpanDraf(); skrinSelesai(true);
+  } catch (err) {
+    skrinSemak('Rekod belum disahkan sampai. Jawapan masih tersimpan pada peranti ini. Tekan Hantar sekali lagi apabila ada internet; rekod tidak akan berganda.');
+  } finally { sedangHantar = false; }
+}
+
+/* ---------- 5. Selesai ---------- */
+function skrinSelesai(baru) {
+  const h = kiraSkor(r), s = sekolahR(r);
+  papar(jalur(baru ? 'Rekod sudah disimpan' : 'Rekod kunjung bimbing', `${e(s ? s.nama : '')}<br>${e(tarikhMs(r.tarikh))} · No. rekod ${e(r.id)}`, 'siap', '#0f7a5a') + `
+  <div class="lebar isi">${jumlahSkor(h)}${barSkor(h)}${senaraiTidak(r)}
+  ${Object.entries(r.catatan).filter(c => c[1] && r.konstruk.some(n => Math.min(n, 5) === +c[0])).map(c => `<section><h3>Catatan Konstruk ${c[0] === '5' ? '5 dan 6' : c[0]}</h3><p style="white-space:pre-wrap">${e(c[1])}</p></section>`).join('')}
+  <div class="aksi"><button class="kedua" id="cetak">${ikon('cetak')}Cetak atau simpan PDF</button><button class="pautan" id="betul">${ikon('pensel')}Betulkan rekod ini</button></div></div>`
+  + bawah(`<button class="utama" id="utama" style="flex:1">${ikon('rumah')}Halaman utama</button>`));
+  $('#utama').onclick = skrinUtama;
+  $('#betul').onclick = () => sekolahR(r) ? skrinSemak() : skrinMaklumat('Sekolah ini tiada lagi dalam senarai. Pilih semula sekolah.');
+  $('#cetak').onclick = () => { sediaCetak(h); window.print(); };
+}
+function sediaCetak(h) {
+  const s = sekolahR(r), p = profil(r), b = (a, c) => `<tr><th style="width:36%">${a}</th><td>${e(c)}</td></tr>`;
+  $('#cetakan').innerHTML = `<h1>INSTRUMEN OPERASI KURIKULUM (IOK)<br>EDISI 3.0 TAHUN 2024</h1><table>${b('No. rekod', r.id)}${b('Nama sekolah', s.nama + ' (' + s.kod + ')')}${b('Daerah', data.daerah)}${b('Nama pegawai', r.pegawai)}${b('Jawatan', r.jawatan)}${b('Tempat bertugas', r.tempat)}${b('Tarikh kunjung bimbing', tarikhMs(r.tarikh))}</table>` +
+  h.senarai.map(x => { const k = data.konstruk[x.no - 1], c = x.no === 5 && r.konstruk.includes(6) ? '' : r.catatan[Math.min(x.no, 5)];
+    return `<h2>KONSTRUK ${x.no}: ${e(k.nama.toUpperCase())}</h2>${k.fokus && r.fokus[x.no] ? `<p>${e(k.fokus)}: ${e(r.fokus[x.no])}</p>` : ''}<table><tr><th style="width:9%">Bil.</th><th>Perkara</th><th style="width:17%">Skala</th></tr>${itemK(k).filter(i => berkenaan(i, p)).map(i => `<tr><td>${i[0]}</td><td>${e(i[1])}</td><td>${e(r.jawapan[i[0]])}</td></tr>`).join('')}</table>${c ? `<p><b>Catatan:</b> ${e(c)}</p>` : ''}<p><b>Skor Konstruk ${x.no}: ${x.ya}/${x.penyebut} × ${x.wajaran} = ${nombor(x.skor)}</b></p>`; }).join('') +
+  `<h2>Skor keseluruhan bagi konstruk yang dipilih: ${nombor(h.jumlah)} / ${h.maksimum}</h2><p>Skor IOK bertujuan untuk memastikan sekolah mematuhi perkara utama yang terdapat di dalam SPI/SPK/Surat Siaran.</p>`;
+}
+
+/* ---------- Analisis bimbingan ---------- */
+const BULAN = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
+const PERINGKAT = { Rendah: '#1277a8', Menengah: '#c2560a' };
+const PAPARAN = [['daerah', 'Daerah', 'lokasi'], ['Rendah', 'Sekolah rendah', 'sekolah'], ['Menengah', 'Sekolah menengah', 'K4'], ['sekolah', 'Setiap sekolah', 'senarai']];
+const an = { data: null, paparan: 'daerah', tahun: '', bulan: '', kod: '', semua: false };
+const purata = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const pct = v => v === null ? '–' : v.toLocaleString('ms-MY', { maximumFractionDigits: 1 }) + '%';
+const purataK = (rekod, i) => purata(rekod.map(x => x.konstruk[i]).filter(v => v !== null));
+
+async function bukaAnalisis() {
+  papar(jalur('Analisis bimbingan', '', 'analisis') + '<div class="lebar isi"><p>Memuatkan rekod…</p></div>' + bawah(`<button class="utama" id="utama" style="flex:1">${ikon('rumah')}Halaman utama</button>`));
+  let batal = false;
+  $('#utama').onclick = () => { batal = true; skrinUtama(); };
+  try {
+    const j = await panggil('dapatkanAnalisis', token);
+    if (batal) return;
+    if (j.sesiTamat) return skrinMasuk('Sesi anda sudah tamat. Log masuk semula.', bukaAnalisis);
+    const peta = Object.fromEntries(j.sekolah.map(s => [s.kod, s]));
+    // Rekod sekolah yang sudah dikeluarkan daripada tab Sekolah tidak dikira.
+    j.rekod = j.rekod.filter(x => peta[x.kod]).map(x => ({ ...x, sekolah: peta[x.kod] })).sort((a, b) => a.tarikh < b.tarikh ? 1 : a.tarikh > b.tarikh ? -1 : a.id < b.id ? 1 : -1);
+    an.data = j;
+    an.tahun = j.rekod.length ? j.rekod[0].tarikh.slice(0, 4) : ''; an.bulan = '';
+    skrinAnalisis();
+  } catch (x) {
+    if (batal) return;
+    skrin.querySelector('.isi').innerHTML = '<p class="mesej" role="alert">Rekod tidak dapat dimuatkan. Semak sambungan internet dan cuba lagi.</p><button class="kedua" id="cuba">Cuba lagi</button>';
+    $('#cuba').onclick = bukaAnalisis;
+  }
+}
+function itemBelumPatuh(rekod) {
+  const semua = data.konstruk.flatMap(itemK);
+  return semua.map((i, n) => {
+    const t = rekod.filter(x => x.jawapan[n] === 'T').length, y = rekod.filter(x => x.jawapan[n] === 'Y').length;
+    return { bil: i[0], teks: i[1], tidak: t, dinilai: t + y, kadar: t + y ? t / (t + y) * 100 : 0 };
+  }).filter(x => x.tidak).sort((a, b) => b.tidak - a.tidak || b.kadar - a.kadar);
+}
+const relBar = (v, w) => `<div class="rel"><i style="width:${v || 0}%;background:${w}"></i></div>`;
+const kepala = (tajuk, petua) => `<div><h2>${tajuk}</h2>${petua ? `<p class="petua">${petua}</p>` : ''}</div>`;
+
+function skrinAnalisis() {
+  const tahun = [...new Set(an.data.rekod.map(x => x.tarikh.slice(0, 4)))];
+  const tempoh = an.data.rekod.filter(x => (!an.tahun || x.tarikh.startsWith(an.tahun)) && (!an.bulan || x.tarikh.slice(5, 7) === an.bulan));
+  const p = PAPARAN.find(x => x[0] === an.paparan);
+  papar(`<nav class="tab" aria-label="Paparan analisis"><div class="lebar">${PAPARAN.map(x => `<button data-p="${x[0]}" aria-current="${x === p}">${ikon(x[2])}${x[1]}</button>`).join('')}</div></nav>`
+    + jalur('Analisis bimbingan', p[0] === 'daerah' ? 'Daerah ' + e(data.daerah) : p[1], 'analisis') + `
+  <div class="lebar isi"><div class="pilih2"><div class="medan"><label for="tahun">Tahun</label><select id="tahun"><option value="">Semua tahun</option>${tahun.map(t => `<option ${t === an.tahun ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+    <div class="medan"><label for="bulan">Bulan</label><select id="bulan"><option value="">Semua bulan</option>${BULAN.map((b, i) => { const n = String(i + 1).padStart(2, '0'); return `<option value="${n}" ${n === an.bulan ? 'selected' : ''}>${b}</option>`; }).join('')}</select></div></div>
+    ${an.paparan === 'sekolah' ? analisisSekolah(tempoh) : analisisKumpulan(tempoh)}
+  </div>` + bawah(`<button class="utama" id="utama" style="flex:1">${ikon('rumah')}Halaman utama</button>`));
+  const t = $('[data-p][aria-current=true]'); t.parentNode.scrollLeft = Math.max(0, t.offsetLeft - 60);
+  $('#utama').onclick = skrinUtama;
+  $('#tahun').onchange = ev => { an.tahun = ev.target.value; skrinAnalisis(); };
+  $('#bulan').onchange = ev => { an.bulan = ev.target.value; skrinAnalisis(); };
+  skrin.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { an.paparan = b.dataset.p; an.semua = false; an.kod = ''; skrinAnalisis(); });
+  skrin.querySelectorAll('[data-sek]').forEach(b => b.onclick = () => { an.paparan = 'sekolah'; an.kod = b.dataset.sek; skrinAnalisis(); });
+  if ($('#semua')) $('#semua').onclick = () => { const y = scrollY; an.semua = true; skrinAnalisis(); window.scrollTo(0, y); };
+  if ($('#tukar')) $('#tukar').onclick = () => { an.kod = ''; skrinAnalisis(); $('#cariA').focus(); };
+  if ($('#cariA')) {
+    $('#cariA').oninput = () => {
+      const v = $('#cariA').value.trim(), s = v ? padanSekolah(an.data.sekolah, v) : null;
+      $('#hasilA').innerHTML = s ? barisSekolah(tempoh, s) || '<p class="petua">Tiada sekolah yang sepadan.</p>' : barisSekolah(tempoh, an.data.sekolah.filter(x => tempoh.some(y => y.kod === x.kod)));
+    };
+    $('#cariA').oninput();
+    $('#hasilA').onclick = ev => { const b = ev.target.closest('[data-sek]'); if (b) { an.kod = b.dataset.sek; skrinAnalisis(); } };
+  }
+}
+/* Sekolah dengan purata terendah dahulu; sekolah tanpa rekod di hujung. */
+function barisSekolah(rekod, sekolah, had) {
+  const s = sekolah.map(x => { const q = rekod.filter(y => y.kod === x.kod); return { ...x, q, v: purata(q.map(y => y.peratus)) }; })
+    .sort((a, b) => (a.v === null) - (b.v === null) || a.v - b.v || (a.nama < b.nama ? -1 : 1));
+  return s.slice(0, had).map(x => {
+    const k = [...new Set(x.q.flatMap(y => y.konstruk.flatMap((v, i) => v === null ? [] : [i + 1])))].sort();
+    return `<button class="baris" data-sek="${e(x.kod)}"><span>${e(x.nama)}</span><b>${pct(x.v)}</b><small>${x.q.length ? `${x.q.length} rekod · Konstruk ${k.join(', ')} · Terakhir ${tarikhMs(x.q[0].tarikh)}` : 'Tiada rekod dalam tempoh ini'}</small></button>`;
+  }).join('');
+}
+function analisisKumpulan(tempoh) {
+  const daerah = an.paparan === 'daerah';
+  const sekolah = an.data.sekolah.filter(s => daerah || s.peringkat === an.paparan);
+  const rekod = tempoh.filter(x => daerah || x.sekolah.peringkat === an.paparan);
+  const ada = sekolah.filter(s => rekod.some(x => x.kod === s.kod)), belum = sekolah.filter(s => !ada.includes(s));
+  const senaraiBelum = `<details><summary>Sekolah yang belum dibimbing (${belum.length})</summary>${belum.map(s => `<div class="baris"><span>${e(s.nama)}</span><b class="petua">${e(s.kod)}</b></div>`).join('')}</details>`;
+  if (!rekod.length) return `<p class="mesej">Tiada rekod bimbingan dalam tempoh ini. Pilih tempoh lain.</p>${senaraiBelum}`;
+  const liput = p => { const a = sekolah.filter(s => !p || s.peringkat === p), b = ada.filter(s => !p || s.peringkat === p); return [b.length, a.length]; };
+  const [b, j] = liput(), item = itemBelumPatuh(rekod).slice(0, 10);
+  const bulan = BULAN.map((_, i) => rekod.filter(x => +x.tarikh.slice(5, 7) === i + 1).length), maks = Math.max(...bulan);
+  const dua = i => ['Rendah', 'Menengah'].map(p => { const v = purataK(rekod.filter(x => x.sekolah.peringkat === p), i); return `<span>${p}</span>${relBar(v, PERINGKAT[p])}<b>${pct(v)}</b>`; }).join('');
+  return `
+  <div class="angka"><div><b>${b} <small>/ ${j}</small></b>sekolah dibimbing (${pct(b / j * 100)})</div><div><b>${rekod.length}</b>rekod bimbingan</div><div><b>${pct(purata(rekod.map(x => x.peratus)))}</b>purata skor</div></div>
+  ${daerah ? `<section class="seksyen">${kepala('Liputan mengikut peringkat')}<div class="bar">${['Rendah', 'Menengah'].map(p => { const [x, y] = liput(p); return `<div><div class="t"><span>Sekolah ${p.toLowerCase()}</span><b>${x} / ${y}</b></div>${relBar(y ? x / y * 100 : 0, PERINGKAT[p])}</div>`; }).join('')}</div></section>` : ''}
+  <section class="seksyen">${kepala('Purata skor setiap konstruk', 'Dikira daripada rekod yang menggunakan konstruk itu sahaja.')}
+    ${daerah ? `<div class="petunjuk">${Object.entries(PERINGKAT).map(x => `<span><i style="background:${x[1]}"></i>Sekolah ${x[0].toLowerCase()}</span>`).join('')}</div>` : ''}
+    <div class="bar">${data.konstruk.map((k, i) => { const n = rekod.filter(x => x.konstruk[i] !== null).length, v = purataK(rekod, i); return `<div style="--w:${daerah ? 'var(--biru)' : WARNA[k.no]}"><div class="t"><span>${ikon('K' + k.no)}${k.no}. ${e(k.nama)}</span><b>${pct(v)}</b></div>${n ? (daerah ? `<div class="dwi" style="margin-top:6px">${dua(i)}</div>` : relBar(v, WARNA[k.no])) : ''}<span class="petua">${n} rekod</span></div>`; }).join('')}</div></section>
+  <section class="seksyen">${kepala('Perkara yang paling kerap belum dipatuhi', 'Disusun mengikut bilangan jawapan Tidak.')}
+    ${item.length ? `<div class="bar">${item.map(x => `<div><div class="t"><span style="align-items:start"><b>${x.bil}</b><span>${e(x.teks)}</span></span><b>${x.tidak} / ${x.dinilai}</b></div>${relBar(x.kadar, 'var(--karat)')}</div>`).join('')}</div>` : '<p>Tiada jawapan Tidak dalam tempoh ini.</p>'}</section>
+  ${an.bulan ? '' : `<section class="seksyen">${kepala('Rekod bimbingan mengikut bulan', an.tahun ? 'Tahun ' + an.tahun : 'Semua tahun dijumlahkan')}<div class="bulan">${bulan.map((n, i) => `<div>${n || ''}<i style="height:${n / maks * 105}px"></i><span>${BULAN[i].slice(0, 3)}</span></div>`).join('')}</div></section>`}
+  <section class="seksyen">${kepala('Skor mengikut sekolah', 'Purata terendah dahulu. Bandingkan dengan berhati-hati jika konstruk yang digunakan berlainan. Tekan nama sekolah untuk butiran.')}
+    <div>${barisSekolah(rekod, ada, an.semua ? undefined : 10)}</div>${!an.semua && ada.length > 10 ? `<button class="kedua" id="semua">Tunjukkan semua ${ada.length} sekolah</button>` : ''}
+    ${belum.length ? senaraiBelum : '<p>Semua sekolah telah dibimbing dalam tempoh ini.</p>'}</section>`;
+}
+function analisisSekolah(tempoh) {
+  const s = an.data.sekolah.find(x => x.kod === an.kod);
+  if (!s) return `<div class="medan"><label for="cariA">${ikon('sekolah')}Nama sekolah</label><input type="search" id="cariA" placeholder="Taip nama atau kod sekolah" autocomplete="off"></div><div id="hasilA"></div>`;
+  const q = tempoh.filter(x => x.kod === s.kod), semua = data.konstruk.flatMap(itemK);
+  const kad = `<div class="terpilih"><div><b>${e(s.nama)}</b><div class="petua">${e(s.kod)} · Sekolah ${s.peringkat.toLowerCase()}</div></div><button class="pautan" id="tukar">Tukar</button></div>`;
+  if (!q.length) return kad + '<p class="mesej">Sekolah ini tiada rekod bimbingan dalam tempoh yang dipilih.</p>';
+  // Jawapan terkini bagi setiap item, kerana setiap kunjungan mungkin menggunakan konstruk yang berlainan.
+  const tidak = semua.flatMap((i, n) => { const x = q.find(y => y.jawapan[n] !== '-'); return x && x.jawapan[n] === 'T' ? [{ i, t: x.tarikh }] : []; });
+  return `${kad}
+  <div class="angka"><div><b>${q.length}</b>rekod bimbingan</div><div><b>${pct(purata(q.map(x => x.peratus)))}</b>purata skor</div><div><b style="font-size:22px;line-height:33px">${tarikhMs(q[0].tarikh)}</b>kunjungan terakhir</div></div>
+  <section class="seksyen">${kepala('Skor terkini setiap konstruk')}<div class="bar">${data.konstruk.map((k, i) => {
+    const x = q.filter(y => y.konstruk[i] !== null), v = x.length ? x[0].konstruk[i] : null, d = x.length > 1 ? v - x[1].konstruk[i] : null;
+    return `<div style="--w:${WARNA[k.no]}"><div class="t"><span>${ikon('K' + k.no)}${k.no}. ${e(k.nama)}</span><b>${pct(v)}</b></div>${x.length ? relBar(v, WARNA[k.no]) : ''}<span class="petua">${x.length ? tarikhMs(x[0].tarikh) + (d === null ? '' : Math.abs(d) < .05 ? ' · sama dengan kunjungan sebelumnya' : ` · ${d > 0 ? 'naik' : 'turun'} ${nombor(Math.round(Math.abs(d) * 10) / 10)} mata peratus`) : 'Belum dinilai'}</span></div>`; }).join('')}</div></section>
+  <section class="seksyen">${kepala(`Perkara yang belum dipatuhi (${tidak.length})`, 'Berdasarkan jawapan terkini bagi setiap item.')}${tidak.length ? `<ul class="senarai">${tidak.map(x => `<li><b>${x.i[0]}</b><span>${e(x.i[1])}<span class="petua" style="display:block">${tarikhMs(x.t)}</span></span></li>`).join('')}</ul>` : ''}</section>
+  <section class="seksyen">${kepala('Semua rekod')}<div>${q.map(x => `<div class="baris"><span>${tarikhMs(x.tarikh)}</span><b>${pct(x.peratus)}</b><small>${e(x.id)} · Konstruk ${x.konstruk.flatMap((v, i) => v === null ? [] : [i + 1]).join(', ')}</small></div>`).join('')}</div></section>`;
+}
+
+if (window.URL_PELAYAN && !/^https?:\/\/.+/.test(window.URL_PELAYAN)) papar(jalur('Sistem belum disambungkan', 'Pentadbir perlu menampal pautan /exec dalam fail tetapan.js.', 'kunci'));
+else if (token) muat().catch(() => skrinMasuk('Tidak dapat menghubungi sistem. Semak sambungan internet dan cuba lagi.')); else skrinMasuk();
+}
+</script>
+</body>
+</html>
