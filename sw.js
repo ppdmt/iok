@@ -1,6 +1,6 @@
 /* Menyimpan halaman supaya aplikasi boleh dibuka tanpa internet. Data rekod tidak disimpan di sini. */
-const SIMPANAN = 'iok-v2';
-const HALAMAN = ['./', 'tetapan.js', 'manifest.webmanifest', 'ikon-192.png', 'ikon-512.png', 'ikon-apple.png'];
+const SIMPANAN = 'iok-v3';
+const HALAMAN = ['./', 'tetapan.js', 'babak.js', 'latar-kecil.webp', 'latar-lebar.webp', 'manifest.webmanifest', 'ikon-192.png', 'ikon-512.png', 'ikon-apple.png'];
 
 self.addEventListener('install', ev => {
   ev.waitUntil(caches.open(SIMPANAN).then(c => c.addAll(HALAMAN)).then(() => self.skipWaiting()));

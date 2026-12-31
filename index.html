@@ -13,6 +13,7 @@
 <link rel="icon" type="image/png" href="ikon-192.png">
 <link rel="apple-touch-icon" href="ikon-apple.png">
 <script src="tetapan.js"></script>
+<script>window.FAIL_BABAK = 'babak.js';</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--biru:#0b4a63;--langit:#cdeaf6;--jingga:#f08c1a;--dakwat:#12303d;--lembut:#4c6672;--garis:#c9d8de;--kertas:#fff;--karat:#b23c17;--latar:#e6f4fa;--warna:#0b4a63}
@@ -46,7 +47,7 @@ main{padding-bottom:120px}
 .medan>label,.label{font-weight:600}
 .petua{font-size:14px;color:var(--lembut)}
 input[type=text],input[type=email],input[type=date],input[type=search],textarea{width:100%;min-height:48px;border:1.5px solid #8ba3ae;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px}
-input.kod{font-size:26px;font-weight:700;letter-spacing:.3em;text-align:center}input[readonly]{background:#eef4f7;border-color:var(--garis)}.saya{display:flex;gap:10px;align-items:center;justify-content:space-between}.saya>div{display:flex;gap:10px;align-items:center}.saya .ik{color:#1277a8}
+input[readonly]{background:#eef4f7;border-color:var(--garis)}.saya{display:flex;gap:10px;align-items:center;justify-content:space-between}.saya>div{display:flex;gap:10px;align-items:center}.saya .ik{color:#1277a8}
 textarea{min-height:104px;resize:vertical}
 .hasil{border:1.5px solid var(--garis);border-radius:10px;max-height:290px;overflow:auto}
 .hasil button{display:block;width:100%;text-align:start;background:#fff;border-radius:0;font-weight:500;border-bottom:1px solid var(--garis)}
@@ -124,10 +125,13 @@ button .ik{vertical-align:-5px;margin-inline-end:8px}button .ik.hujung{margin-in
 .jalur .lencana .ik{width:36px;height:36px}
 .jalur>.ik{position:absolute;width:210px;height:210px;inset-inline-end:-34px;top:-24px;opacity:.13;stroke-width:1.3}
 .jalur h1{font-size:28px}
-.pemandangan{padding:22px 0 0;background:#a9def4;color:#0b3345}
-.pemandangan p{font-weight:500}
+.pemandangan{padding:22px 0 318px;color:#08303f;background:#7cc4ee url(latar-kecil.webp) center bottom/cover}
+.pemandangan h1{text-shadow:0 1px 0 #ffffff80,0 0 22px #ffffffa6}
+.pemandangan p{font-weight:600;text-shadow:0 0 12px #fff,0 0 5px #ffffffd9}
 .pemandangan .lebar{z-index:1}
-.pemandangan>svg{display:block;height:clamp(196px,32vw,310px);width:auto;aspect-ratio:3;position:relative;left:50%;transform:translateX(-50%);overflow:visible}
+.babak{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s}
+.babak.sedia{opacity:1}
+@media(min-width:820px){.pemandangan{padding:44px 0;height:450px;background-image:url(latar-lebar.webp)}.pemandangan .lebar{align-items:start}.pemandangan .lebar>div{max-width:350px}.pemandangan h1{font-size:46px}}
 .isian{padding-block:8px 24px!important}
 .medan>label,.label{display:flex;align-items:center;gap:8px}.medan>label .ik,.label .ik{color:#1277a8}
 .kons button{grid-template-columns:56px 1fr 28px;border-width:2px;border-color:var(--garis);border-radius:16px;min-height:80px}
@@ -161,6 +165,38 @@ button.baris:hover{background:var(--langit)}.baris b{white-space:nowrap}.baris s
 summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600;color:var(--biru)}
 @media(min-width:640px){.lebar.isi{padding-inline:28px}.jalur h1{font-size:36px}.jalur .lencana{width:72px;height:72px}.item.kurang,.bah{margin-inline:-12px;padding-inline:12px}}
 @media(max-width:400px){.bawah .ik{display:none}}
+/* Rupa timbul: butang, kad dan ikon */
+.atas{background:linear-gradient(180deg,#12698a,#0b4a63 62%,#083c51);position:relative;z-index:2;box-shadow:inset 0 1px 0 #ffffff40,0 3px 14px #0626344d}
+.atas img{box-shadow:0 3px 8px #04202c73,inset 0 0 0 1px #fff}
+.lebar.isi{border-radius:24px;box-shadow:inset 0 1px 0 #fff,0 1px 2px #0b4a6326,0 10px 22px #0b4a631f,0 30px 60px #0b4a6326}
+.pemandangan+.lebar.isi{margin-top:-34px}
+.utama,.kedua{position:relative;border-radius:14px;min-height:54px;transition:transform .12s,box-shadow .12s,filter .12s}
+.utama{background:linear-gradient(180deg,#1a86ad,#0f6283 55%,#0b4f6b);box-shadow:inset 0 1px 0 #ffffff66,inset 0 -1px 0 #0000001f,0 5px 0 #07384c,0 12px 22px #0b4a6352}
+.kedua{background:linear-gradient(180deg,#f4fcff,#cdeaf6);box-shadow:inset 0 1px 0 #fff,0 5px 0 #97c6da,0 11px 18px #0b4a6326}
+.utama:active:not(:disabled),.kedua:active:not(:disabled){transform:translateY(4px)}
+.utama:active:not(:disabled){box-shadow:inset 0 1px 0 #ffffff40,0 1px 0 #07384c,0 4px 8px #0b4a6340}
+.kedua:active:not(:disabled){box-shadow:inset 0 1px 0 #fff,0 1px 0 #97c6da,0 3px 6px #0b4a6326}
+#baharu,#masuk{min-height:62px;font-size:19px;font-weight:700;overflow:hidden;background:linear-gradient(180deg,#ffa53f,#ee7416 58%,#db610a);color:#2b1200;box-shadow:inset 0 1px 0 #ffffff99,0 5px 0 #a34505,0 14px 26px #db610a4d}
+#baharu:active,#masuk:active:not(:disabled){box-shadow:inset 0 1px 0 #ffffff80,0 1px 0 #a34505,0 4px 8px #db610a4d}
+.jalur:not(.pemandangan){background:radial-gradient(circle at 86% -10%,#ffffff52,transparent 46%),radial-gradient(circle at 4% 118%,#ffffff2e,transparent 42%),linear-gradient(165deg,color-mix(in srgb,var(--warna),#fff 9%),var(--warna) 45%,color-mix(in srgb,var(--warna),#000 26%))}
+.jalur .lencana,.kons .no{box-shadow:inset 0 2px 1px #ffffff8c,inset 0 -4px 6px #00000026,0 5px 0 #0000002b,0 10px 18px #00000033}
+.jalur .lencana{background:linear-gradient(160deg,#fff,#e3eff5)}
+.kons .no{background:linear-gradient(160deg,color-mix(in srgb,var(--w),#fff 30%),var(--w) 60%)}
+.kons button{box-shadow:0 4px 0 #dbe7ed,0 8px 16px #0b4a6314;transition:transform .12s,box-shadow .12s}
+.kons button:active{transform:translateY(3px);box-shadow:0 1px 0 #dbe7ed}
+.kons [aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--w),0 4px 0 color-mix(in srgb,var(--w),#fff 45%),0 10px 18px color-mix(in srgb,var(--w),transparent 78%)}
+.jawab{box-shadow:0 3px 0 #ccd9df;transition:transform .1s,box-shadow .1s}
+.jawab:active,.jawab[aria-pressed=true]{transform:translateY(2px);box-shadow:inset 0 2px 4px #00000038}
+.angka div{background:linear-gradient(170deg,#eefaff,#c8e7f4);box-shadow:inset 0 1px 0 #fff,0 4px 0 #a9d2e3,0 10px 18px #0b4a631a}
+.bar .rel,.dwi .rel{box-shadow:inset 0 2px 4px #0b4a6333}.bar .rel i{box-shadow:inset 0 2px 1px #ffffff59,inset 0 -2px 2px #00000026}
+.saya .ik{box-sizing:content-box;padding:9px;border-radius:14px;color:#fff;background:linear-gradient(160deg,#48b5dc,#1277a8);box-shadow:inset 0 2px 1px #ffffff80,0 4px 0 #0c5679,0 8px 14px #1277a84d}
+.bawah{box-shadow:0 -8px 24px #0b4a631f}
+@media(prefers-reduced-motion:no-preference){
+ .lebar.isi{animation:naik .55s cubic-bezier(.2,.9,.3,1.12) both}
+ #baharu::after{content:"";position:absolute;inset:0;width:38%;background:linear-gradient(100deg,transparent,#ffffff80,transparent);transform:translateX(-140%);animation:kilau 5.5s 1.6s infinite}
+ @keyframes naik{from{opacity:0;transform:translateY(34px)}}
+ @keyframes kilau{0%{transform:translateX(-140%)}22%,100%{transform:translateX(380%)}}
+}
 </style>
 </head>
 <body>
@@ -219,20 +255,6 @@ const WARNA = { 1: '#1277a8', 2: '#c2560a', 3: '#6455b5', 4: '#0c7a70', 5: '#b83
 const pokok = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-4 0V-34H4V0z" fill="#8a5a34"/><circle cy="-52" r="27" fill="#2f9468"/><path d="M8-77.800A27 27 0 0 1-14-29 30 30 0 0 0 8-77.800z" fill="#227a55"/></g>`;
 const awan = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0h92a17 17 0 0 0-6-33 27 27 0 0 0-50-9A21 21 0 0 0 9-24 13 13 0 0 0 0 0z" fill="#fff"/>`;
 const tingkap = (x, y, n) => Array.from({ length: n }, (_, i) => `<g transform="translate(${x + i * 34} ${y})"><path d="M0 0h22v24H0z" fill="#2b7fa6"/><path d="M0 24 22 0H0z" fill="#8fd3ee"/><path d="M-2 24h26v4H-2z" fill="#fff"/></g>`).join('');
-const PEMANDANGAN = `<svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs><linearGradient id="gl" x2="0" y2="1"><stop stop-color="#a9def4"/><stop offset="1" stop-color="#ffe9cf"/></linearGradient></defs>
-  <path fill="url(#gl)" d="M-900 0h2700v300H-900z"/><circle cx="640" cy="92" r="40" fill="#ffc043"/><circle cx="640" cy="92" r="58" fill="#ffc043" opacity=".25"/>
-  ${awan(180, 96, .9)}${awan(690, 74, .8)}${awan(20, 100, .7)}
-  <path d="M-900 300v-86q230-70 450-20t450 20q120-84 260-30t270-16 370 20q230-60 450-10t450 0v122z" fill="#9ccfc0"/><path d="M-900 300v-70q230-50 450-16t450 22q200-54 430-20t470-14q230-40 450 0t450 10v88z" fill="#6fb893"/>
-  ${awan(-330, 92, 1)}${awan(1080, 100, 1.1)}${pokok(-60, 256, 1)}${pokok(-250, 256, 1.3)}${pokok(980, 256, 1.1)}${pokok(1160, 256, 1.4)}${pokok(262, 240, .95)}${pokok(640, 240, 1)}${pokok(120, 246, 1.200)}${pokok(790, 246, 1.300)}
-  <path d="M300 146h300v98H300z" fill="#fff4e2"/><path d="M516 146h84v98h-84z" fill="#f3dcbd"/><path d="M288 130h324l12 18H276z" fill="#d9661a"/><path d="M288 130h324l4 6H284z" fill="#f0953f"/>
-  <path d="M404 98h92v146h-92z" fill="#fffaf0"/><path d="M470 98h26v146h-26z" fill="#f3dcbd"/><path d="m392 100 58-40 58 40z" fill="#f08c1a"/><path d="m450 60 58 40h-26z" fill="#c9590f"/>
-  <circle cx="450" cy="118" r="13" fill="#0b4a63"/><circle cx="450" cy="118" r="10" fill="#fff"/><path d="M450 111v7l5 3" fill="none" stroke="#0b4a63" stroke-width="2.200" stroke-linecap="round"/>
-  <path d="M434 244v-54a16 16 0 0 1 32 0v54z" fill="#0b4a63"/><path d="M450 174v70" stroke="#8fd3ee" stroke-width="2"/><path d="M420 146h60v7h-60z" fill="#0b4a63"/>
-  ${tingkap(312, 160, 3)}${tingkap(312, 200, 3)}${tingkap(510, 160, 3)}${tingkap(510, 200, 3)}
-  <path d="M450 60V18" stroke="#5c6f78" stroke-width="3"/><path d="M451 19q14-7 26 0t24 0v19q-12 7-24 0t-26 0z" fill="#e2572b"/>
-  <path d="M-900 300v-48h900q230-22 450-10t450 0h900v58z" fill="#3f9e74"/><path d="M432 243h36l70 57H362z" fill="#f6dcb4"/>
-</svg>`;
 
 let token = stor.ambil('token', '');
 let data = null;                       // konstruk, sekolah dan pegawai daripada pelayan
@@ -276,10 +298,23 @@ function simpanDraf() {
 function ubah() { r.status = 'draf'; simpanDraf(); }
 function papar(html, sauh) {
   skrin.innerHTML = html;
+  pasangBabak();
   if (sauh) sauh.scrollIntoView(); else window.scrollTo(0, 0);
 }
+/* Babak 3D dimuatkan selepas halaman siap. Tanpa WebGL, atau jika pengguna memilih kurang gerakan atau jimat data, gambar latar kekal. */
+let babak = null, babakDiminta = false;
+function pasangBabak() {
+  const el = $('.pemandangan');
+  if (babak) return babak.pasang(el);
+  if (!el || babakDiminta || !window.FAIL_BABAK || matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
+  babakDiminta = true;
+  const f = document.createElement('script');
+  f.src = window.FAIL_BABAK;
+  f.onload = () => { try { babak = IOK3D.mulakan(); babak.pasang($('.pemandangan')); } catch (x) { babak = null; } };
+  document.head.append(f);
+}
 const jalur = (tajuk, teks, gambar, warna) => gambar === 'pemandangan'
-  ? `<div class="jalur pemandangan"><div class="lebar"><div><h1>${tajuk}</h1><p>${teks}</p></div></div>${PEMANDANGAN}</div>`
+  ? `<div class="jalur pemandangan"><div class="lebar"><div><h1>${tajuk}</h1><p>${teks}</p></div></div></div>`
   : `<div class="jalur"${warna ? ` style="--warna:${warna}"` : ''}>${ikon(gambar)}<div class="lebar"><span class="lencana">${ikon(gambar)}</span><div><h1>${tajuk}</h1>${teks ? `<p>${teks}</p>` : ''}</div></div></div>`;
 const bawah = html => `<div class="bawah"><div class="lebar">${html}</div></div>`;
 
@@ -299,30 +334,8 @@ function skrinMasuk(mesej, seterusnya) {
     try {
       const j = await panggil('mintaMasuk', emel);
       if (!j.ok) return skrinMasuk(j.mesej, seterusnya);
-      if (j.perluKod) return skrinKod(emel, '', seterusnya);
       await selesaiMasuk(j.token, seterusnya);
     } catch (x) { skrinMasuk(MAKLUM_TALIAN, seterusnya); }
-  };
-}
-function skrinKod(emel, mesej, seterusnya) {
-  papar(jalur('Semak e-mel anda', `Kod 6 digit telah dihantar kepada ${e(emel)}.`, 'pemandangan') + `
-  <form class="lebar isi" id="borangKod">
-    ${mesej ? `<p class="mesej" role="alert">${e(mesej)}</p>` : ''}
-    <div class="medan"><label for="kod">${ikon('kunci')}Kod pengesahan</label><input type="text" id="kod" class="kod" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required><span class="petua">Kod sah selama 10 minit. Semak folder spam jika kod tidak diterima.</span></div>
-    <button class="utama" id="sahkan">Sahkan</button>
-    <button type="button" class="pautan" id="semula">Tukar e-mel atau minta kod baharu</button>
-  </form>`);
-  $('#kod').focus();
-  $('#semula').onclick = () => skrinMasuk('', seterusnya);
-  $('#borangKod').onsubmit = async ev => {
-    ev.preventDefault();
-    const b = $('#sahkan'), kod = $('#kod').value; b.disabled = true; b.textContent = 'Menyemak…';
-    try {
-      const j = await panggil('sahkanKod', emel, kod);
-      if (j.tamat) return skrinMasuk(j.mesej, seterusnya);
-      if (!j.ok) return skrinKod(emel, j.mesej, seterusnya);
-      await selesaiMasuk(j.token, seterusnya);
-    } catch (x) { skrinKod(emel, MAKLUM_TALIAN, seterusnya); }
   };
 }
 async function selesaiMasuk(t, seterusnya) {
