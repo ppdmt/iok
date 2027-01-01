@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="ikon-192.png">
 <link rel="apple-touch-icon" href="ikon-apple.png">
 <script src="tetapan.js"></script>
-<script>window.FAIL_BABAK = 'babak.js';</script>
+<script>window.FAIL_BABAK = 'babak.js'; window.FAIL_LAPORAN = 'laporan.js';</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light;--biru:#0b4a63;--langit:#cdeaf6;--jingga:#f08c1a;--dakwat:#12303d;--lembut:#4c6672;--garis:#c9d8de;--kertas:#fff;--karat:#b23c17;--latar:#e6f4fa;--warna:#0b4a63}
@@ -104,15 +104,6 @@ textarea{min-height:104px;resize:vertical}
 .aksi{display:flex;flex-wrap:wrap;gap:10px}
 .senarai{margin:0;padding-inline-start:0;list-style:none}
 .senarai li{padding:8px 0;border-bottom:1px solid var(--garis);display:grid;grid-template-columns:44px 1fr;gap:6px}
-#cetakan{display:none}
-@media print{
- @page{size:A4;margin:14mm}
- body>*:not(#cetakan){display:none!important}
- #cetakan{display:block;font:10pt/1.35 Arial,sans-serif;color:#000}
- #cetakan h1{font-size:15pt;text-align:center;margin:0 0 10pt}#cetakan h2{font-size:11pt;margin:12pt 0 4pt;break-after:avoid}
- #cetakan table{width:100%;border-collapse:collapse}#cetakan td,#cetakan th{border:.6pt solid #555;padding:3pt 5pt;text-align:left;vertical-align:top}
- #cetakan tr{break-inside:avoid}#cetakan p{margin:5pt 0;white-space:pre-wrap}
-}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 .ik{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -165,6 +156,11 @@ button.baris:hover{background:var(--langit)}.baris b{white-space:nowrap}.baris s
 summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600;color:var(--biru)}
 @media(min-width:640px){.lebar.isi{padding-inline:28px}.jalur h1{font-size:36px}.jalur .lencana{width:72px;height:72px}.item.kurang,.bah{margin-inline:-12px;padding-inline:12px}}
 @media(max-width:400px){.bawah .ik{display:none}}
+.mesej.baik{background:#e2f5ec;color:#0b5a41}.mesej a{color:inherit}
+.padam{background:#fff;color:var(--karat);border:2px solid var(--karat);min-height:54px;border-radius:14px}.padam[data-pasti]{background:var(--karat);color:#fff}
+.baris small .rel{height:10px;margin:4px 0 6px;border-radius:5px;background:#eaf2f6;overflow:hidden}.baris small .rel i{display:block;height:100%;border-radius:5px}
+.menu>button>.ik{margin:0;color:var(--w)}
+input[type=password]{width:100%;min-height:48px;border:1.5px solid #8ba3ae;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px}
 /* Rupa timbul: butang, kad dan ikon */
 .atas{background:linear-gradient(180deg,#12698a,#0b4a63 62%,#083c51);position:relative;z-index:2;box-shadow:inset 0 1px 0 #ffffff40,0 3px 14px #0626344d}
 .atas img{box-shadow:0 3px 8px #04202c73,inset 0 0 0 1px #fff}
@@ -202,7 +198,6 @@ summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600;color:var(
 <body>
 <header class="atas"><div class="lebar"><img alt="" src="data:image/webp;base64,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"><div><b>Instrumen Operasi Kurikulum</b><span>Sektor Pembelajaran, PPD Melaka Tengah</span></div></div></header>
 <main id="skrin"><div class="lebar isi"><p>Memuatkan sistem…</p></div></main>
-<section id="cetakan" aria-hidden="true"></section>
 <script>
 {
 /* Semua panggilan ke Code.gs melalui fungsi ini: google.script.run dalam halaman Apps Script,
@@ -248,6 +243,7 @@ const IKON = {
   tambah: '<path d="M12 5v14M5 12h14"/>', kanan: '<path d="M5 12h14M13 6l6 6-6 6"/>', kiri: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   rumah: '<path d="m3 11.500 9-8 9 8M5.500 9.500V20.500h13V9.500"/>', hantar: '<path d="M21.500 2.500 2.500 10l7.500 3.500 3.500 8zM21.500 2.500 10 13.500"/>',
   cetak: '<path d="M7 8V3h10v5M7 17H3.500V8.500h17V17H17"/><path d="M7 14h10v7H7z"/>', pensel: '<path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19z"/>',
+  perisai: '<path d="M12 2.500 4.500 5.500v6c0 5 3.200 8.300 7.500 10 4.300-1.700 7.500-5 7.500-10v-6z"/><path d="m8.500 12 2.500 2.500 4.500-5"/>', muat: '<path d="M12 3v12M7 10.500l5 5 5-5M4 20.500h16"/>',
   senarai: '<path d="M9 6h12M9 12h12M9 18h12"/><path d="m3 6 1 1 2-2.500M3 12l1 1 2-2.500M3 18l1 1 2-2.500"/>', siap: '<circle cx="12" cy="12" r="9"/><path d="m7.500 12.500 3 3 6-7"/>'
 };
 const ikon = (n, kelas) => `<svg class="ik ${kelas || ''}" viewBox="0 0 24 24" aria-hidden="true">${IKON[n]}</svg>`;
@@ -344,7 +340,7 @@ async function selesaiMasuk(t, seterusnya) {
   await muat(() => { if (seterusnya && !(r && !milikSaya(r))) seterusnya(); else skrinUtama(); });
 }
 function logKeluar() {
-  token = ''; data = null; r = null;
+  token = ''; data = null; r = null; pin = ''; an.data = null;
   stor.buang('token'); stor.buang('data'); stor.buang('pegawai');
   skrinMasuk();
 }
@@ -357,7 +353,9 @@ async function muat(seterusnya) {
   try {
     const j = await panggil('dapatkanData', token);
     if (!j.ok) { if (!lama || $('#baharu')) skrinMasuk(j.mesej || '', seterusnya); return; }
+    const perananBaharu = lama && lama.saya.peranan !== j.saya.peranan;
     data = j; stor.simpan('data', j);
+    if (perananBaharu && $('#baharu')) skrinUtama();
     if (!lama) (seterusnya || skrinUtama)();
   } catch (x) { if (!lama) throw x; }
 }
@@ -392,6 +390,7 @@ function skrinUtama() {
     <div class="saya"><div>${ikon('orang')}<div><b>${e(data.saya.nama)}</b><div class="petua">${e(data.saya.emel)}</div></div></div><button class="pautan" id="keluar">Log keluar</button></div>
     <button class="utama" id="baharu">${ikon('tambah')}Isi IOK baharu</button>
     <button class="kedua" id="analisis">${ikon('analisis')}Analisis bimbingan</button>
+    ${namaMenu() ? `<button class="kedua" id="pengurusan">${ikon('perisai')}${namaMenu()}</button>` : ''}
     <div id="pasang" hidden></div>
     ${draf.length ? `<section><h2>Belum dihantar</h2>${draf.map(kad).join('')}</section>` : ''}
     ${hantar.length ? `<section><h2>Sudah dihantar dari peranti ini</h2>${hantar.map(kad).join('')}</section>` : ''}
@@ -400,6 +399,7 @@ function skrinUtama() {
   paparPasang();
   $('#keluar').onclick = logKeluar;
   $('#analisis').onclick = () => bukaAnalisis();
+  if ($('#pengurusan')) $('#pengurusan').onclick = () => bukaPengurusan();
   $('#baharu').onclick = () => {
     const a = stor.ambil('pegawai', {});
     r = { kunci: uuid(), status: 'draf', tarikh: hariIni(), kodSekolah: '', dlp: null, emel: data.saya.emel, pegawai: data.saya.nama, jawatan: data.saya.jawatan || a.jawatan || '', tempat: a.tempat || 'PPD Melaka Tengah', konstruk: [], jawapan: {}, catatan: {}, fokus: {} };
@@ -583,29 +583,138 @@ function skrinSelesai(baru) {
   papar(jalur(baru ? 'Rekod sudah disimpan' : 'Rekod kunjung bimbing', `${e(s ? s.nama : '')}<br>${e(tarikhMs(r.tarikh))} · No. rekod ${e(r.id)}`, 'siap', '#0f7a5a') + `
   <div class="lebar isi">${jumlahSkor(h)}${barSkor(h)}${senaraiTidak(r)}
   ${Object.entries(r.catatan).filter(c => c[1] && r.konstruk.some(n => Math.min(n, 5) === +c[0])).map(c => `<section><h3>Catatan Konstruk ${c[0] === '5' ? '5 dan 6' : c[0]}</h3><p style="white-space:pre-wrap">${e(c[1])}</p></section>`).join('')}
-  <div class="aksi"><button class="kedua" id="cetak">${ikon('cetak')}Cetak atau simpan PDF</button><button class="pautan" id="betul">${ikon('pensel')}Betulkan rekod ini</button></div></div>`
+  <div class="aksi">${butangPdf('Laporan rekod')}</div><div class="aksi"><button class="pautan" id="betul">${ikon('pensel')}Betulkan rekod ini</button></div></div>`
   + bawah(`<button class="utama" id="utama" style="flex:1">${ikon('rumah')}Halaman utama</button>`));
   $('#utama').onclick = skrinUtama;
   $('#betul').onclick = () => sekolahR(r) ? skrinSemak() : skrinMaklumat('Sekolah ini tiada lagi dalam senarai. Pilih semula sekolah.');
-  $('#cetak').onclick = () => { sediaCetak(h); window.print(); };
+  const p = profil(r);
+  ikatPdf(() => laporanRekod({ id: r.id, sekolah: s, tarikh: r.tarikh, pegawai: r.pegawai, jawatan: r.jawatan, tempat: r.tempat, fokus: n => r.fokus[n], catatan: n => r.catatan[n],
+    konstruk: h.senarai.map(x => ({ no: x.no, skor: x.skor, kira: `${x.ya}/${x.penyebut} × ${x.wajaran} = `, item: itemK(data.konstruk[x.no - 1]).filter(i => berkenaan(i, p)).map(i => [i[0], i[1], r.jawapan[i[0]]]) })), jumlah: h.jumlah, maksimum: h.maksimum }));
 }
-function sediaCetak(h) {
-  const s = sekolahR(r), p = profil(r), b = (a, c) => `<tr><th style="width:36%">${a}</th><td>${e(c)}</td></tr>`;
-  $('#cetakan').innerHTML = `<h1>INSTRUMEN OPERASI KURIKULUM (IOK)<br>EDISI 3.0 TAHUN 2024</h1><table>${b('No. rekod', r.id)}${b('Nama sekolah', s.nama + ' (' + s.kod + ')')}${b('Daerah', data.daerah)}${b('Nama pegawai', r.pegawai)}${b('Jawatan', r.jawatan)}${b('Tempat bertugas', r.tempat)}${b('Tarikh kunjung bimbing', tarikhMs(r.tarikh))}</table>` +
-  h.senarai.map(x => { const k = data.konstruk[x.no - 1], c = x.no === 5 && r.konstruk.includes(6) ? '' : r.catatan[Math.min(x.no, 5)];
-    return `<h2>KONSTRUK ${x.no}: ${e(k.nama.toUpperCase())}</h2>${k.fokus && r.fokus[x.no] ? `<p>${e(k.fokus)}: ${e(r.fokus[x.no])}</p>` : ''}<table><tr><th style="width:9%">Bil.</th><th>Perkara</th><th style="width:17%">Skala</th></tr>${itemK(k).filter(i => berkenaan(i, p)).map(i => `<tr><td>${i[0]}</td><td>${e(i[1])}</td><td>${e(r.jawapan[i[0]])}</td></tr>`).join('')}</table>${c ? `<p><b>Catatan:</b> ${e(c)}</p>` : ''}<p><b>Skor Konstruk ${x.no}: ${x.ya}/${x.penyebut} × ${x.wajaran} = ${nombor(x.skor)}</b></p>`; }).join('') +
-  `<h2>Skor keseluruhan bagi konstruk yang dipilih: ${nombor(h.jumlah)} / ${h.maksimum}</h2><p>Skor IOK bertujuan untuk memastikan sekolah mematuhi perkara utama yang terdapat di dalam SPI/SPK/Surat Siaran.</p>`;
+
+/* ---------- Laporan PDF ---------- */
+let muatPdf = null;
+function sediaPdf() {
+  return muatPdf = muatPdf || new Promise((jadi, gagal) => {
+    const f = document.createElement('script');
+    f.src = window.FAIL_LAPORAN || 'https://ppdmt.github.io/iok/laporan.js';
+    f.onload = () => window.IOKLaporan ? jadi() : gagal(new Error('laporan'));
+    f.onerror = () => { muatPdf = null; f.remove(); gagal(new Error('laporan')); };
+    document.head.append(f);
+  });
+}
+const butangPdf = nama => `<button class="utama" id="pdf">${ikon('muat')}Muat turun PDF</button><button class="kedua" id="cetak" aria-label="Cetak ${nama.toLowerCase()}">${ikon('cetak')}Cetak</button><span class="petua" id="ralatPdf" role="alert" style="flex-basis:100%" hidden></span>`;
+/* bina() memulangkan kandungan laporan. Pustaka PDF dimuatkan awal supaya butang terus bertindak balas. */
+function ikatPdf(bina) {
+  if (!$('#pdf')) return;
+  sediaPdf().catch(() => {});
+  const jalan = guna => async () => {
+    const k = [$('#pdf'), $('#cetak')], m = $('#ralatPdf'); k.forEach(b => b.disabled = true); m.hidden = true;
+    try {
+      await sediaPdf();
+      const l = bina();
+      await guna(IOKLaporan.bina({ ...l, kaki: `Sistem IOK Digital, Sektor Pembelajaran, PPD Melaka Tengah. Dijana pada ${tarikhMs(hariIni())}.` }), l.nama.replace(/[^\w-]+/g, '-') + '.pdf');
+    } catch (x) { m.textContent = 'PDF tidak dapat disediakan. Semak sambungan internet dan cuba lagi.'; m.hidden = false; }
+    k.forEach(b => b.disabled = false);
+  };
+  $('#pdf').onclick = jalan(muatFail);
+  $('#cetak').onclick = jalan(cetakPdf);
+}
+function muatFail(blob, nama) {
+  const a = document.createElement('a'), u = URL.createObjectURL(blob);
+  a.href = u; a.download = nama; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+async function cetakPdf(blob, nama) {
+  // Telefon tidak boleh mencetak PDF terus dari halaman; menu kongsi menyediakan pilihan cetak.
+  if (matchMedia('(pointer: coarse)').matches || navigator.pdfViewerEnabled === false) {
+    const f = new File([blob], nama, { type: 'application/pdf' });
+    if (!navigator.canShare || !navigator.canShare({ files: [f] })) return muatFail(blob, nama);
+    try { await navigator.share({ files: [f], title: nama }); } catch (x) { if (x.name !== 'AbortError') muatFail(blob, nama); }
+    return;
+  }
+  $('#bingkaiCetak')?.remove();
+  const b = document.createElement('iframe');
+  b.id = 'bingkaiCetak'; b.style.cssText = 'position:fixed;width:1px;height:1px;inset:auto 0 0 auto;border:0;opacity:0';
+  b.onload = () => { try { b.contentWindow.focus(); b.contentWindow.print(); } catch (x) { muatFail(blob, nama); } };
+  b.src = URL.createObjectURL(blob); document.body.append(b);
+}
+function laporanRekod(x) {
+  const ada = n => x.konstruk.some(k => k.no === n);
+  return {
+    nama: `IOK ${x.sekolah.nama} ${x.tarikh}`, tajuk: 'INSTRUMEN OPERASI KURIKULUM (IOK)', subtajuk: 'Edisi 3.0 Tahun 2024 | Laporan kunjung bimbing',
+    maklumat: [['No. rekod', x.id], ['Nama sekolah', `${x.sekolah.nama} (${x.sekolah.kod})`], ['Daerah', data.daerah], ['Nama pegawai', x.pegawai], ['Jawatan', x.jawatan], ['Tempat bertugas', x.tempat], ['Tarikh kunjung bimbing', tarikhMs(x.tarikh)]].filter(b => b[1]),
+    seksyen: [
+      { tajuk: 'Ringkasan skor', kepala: ['Konstruk', 'Skor', 'Peratus', ''], lebar: [0, 26, 22, 48], kanan: [1, 2],
+        baris: [...x.konstruk.map(k => { const d = data.konstruk[k.no - 1]; return [`${k.no}. ${d.nama}`, `${nombor(k.skor)} / ${d.wajaran}`, pct(k.skor / d.wajaran * 100), '']; }), ['Jumlah bagi konstruk yang dipilih', `${nombor(x.jumlah)} / ${nombor(x.maksimum)}`, pct(x.jumlah / x.maksimum * 100), '']],
+        bar: { lajur: 3, nilai: [...x.konstruk.map(k => k.skor / data.konstruk[k.no - 1].wajaran * 100), x.jumlah / x.maksimum * 100] } },
+      ...x.konstruk.map(k => {
+        const d = data.konstruk[k.no - 1], c = k.no === 5 && ada(6) ? '' : x.catatan(Math.min(k.no, 5));
+        return { tajuk: `Konstruk ${k.no}: ${d.nama}`, petua: d.fokus && x.fokus(k.no) ? `${d.fokus}: ${x.fokus(k.no)}` : '', kepala: ['Bil.', 'Perkara', 'Skala'], lebar: [14, 0, 30], baris: k.item,
+          teks: [[`Skor Konstruk ${k.no}: ${k.kira}${nombor(k.skor)}${k.kira ? '' : ' / ' + d.wajaran}`, true], ...(c ? [`Catatan${k.no === 6 && ada(5) ? ' Konstruk 5 dan 6' : ''}: ${c}`] : [])] };
+      }),
+      { teks: ['Skor IOK bertujuan untuk memastikan sekolah mematuhi perkara utama yang terdapat di dalam SPI/SPK/Surat Siaran.'] }
+    ] };
+}
+/* Rekod daripada pelayan (menu Admin dan Timbalan). */
+function laporanRekodPelayan(x) {
+  const semua = data.konstruk.flatMap(itemK), skor = data.konstruk.map((k, i) => x.konstruk[i] === null ? null : Math.round(x.konstruk[i] * k.wajaran) / 100), pilih = data.konstruk.filter((k, i) => skor[i] !== null);
+  return laporanRekod({ ...x, fokus: n => x.fokus[n - 1], catatan: n => x.catatan[n - 1], jumlah: Math.round(skor.reduce((a, b) => a + b, 0) * 100) / 100, maksimum: pilih.reduce((a, k) => a + k.wajaran, 0),
+    konstruk: pilih.map(k => ({ no: k.no, skor: skor[k.no - 1], kira: '', item: itemK(k).map(i => [i[0], i[1], { Y: 'Ya', T: 'Tidak' }[x.jawapan[semua.indexOf(i)]] || TB]) })) });
+}
+const namaTempoh = () => `${an.bulan ? BULAN[an.bulan - 1] + ' ' : ''}${an.tahun || 'Semua tahun'}`;
+function laporanAnalisis(tempoh) {
+  if (an.paparan === 'rekod') return laporanRekodPelayan(tempoh.find(x => x.id === an.id));
+  const asas = (skop, maklumat, seksyen) => ({ nama: `Analisis IOK ${skop} ${namaTempoh()}`, tajuk: 'LAPORAN ANALISIS BIMBINGAN IOK', subtajuk: `${skop} | Tempoh: ${namaTempoh()}`, maklumat, seksyen });
+  const namaK = k => `${k.no}. ${k.nama}`;
+  if (an.paparan === 'pegawai') {
+    const { ada, belum } = kumpulPegawai(tempoh);
+    return asas('Rekod mengikut pegawai', null, [{ angka: [[ada.length, 'pegawai menghantar rekod'], [tempoh.length, 'rekod bimbingan'], [belum.length, 'pegawai tanpa rekod']] },
+      { tajuk: 'Rekod mengikut pegawai', kepala: ['Bil.', 'Nama pegawai', 'Rekod', 'Sekolah', 'Terakhir'], lebar: [12, 0, 18, 20, 26], kanan: [2, 3], baris: ada.map((p, i) => [i + 1, p.nama, p.q.length, new Set(p.q.map(x => x.kod)).size, tarikhMs(p.q[0].tarikh)]) },
+      ...(belum.length ? [{ tajuk: `Pegawai yang belum menghantar rekod (${belum.length})`, kepala: ['Bil.', 'Nama pegawai'], lebar: [12, 0], baris: belum.map((p, i) => [i + 1, p.nama]) }] : [])]);
+  }
+  if (an.paparan === 'sekolah') {
+    const s = an.data.sekolah.find(x => x.kod === an.kod), q = tempoh.filter(x => x.kod === s.kod), tidak = tidakTerkini(q);
+    const kini = data.konstruk.map((k, i) => { const x = q.find(y => y.konstruk[i] !== null); return x ? [x.konstruk[i], x.tarikh] : [null, '']; });
+    return asas(s.nama, [['Nama sekolah', s.nama], ['Kod sekolah', s.kod], ['Peringkat', 'Sekolah ' + s.peringkat.toLowerCase()]], [
+      { angka: [[q.length, 'rekod bimbingan'], [pct(purata(q.map(x => x.peratus))), 'purata skor'], [tarikhMs(q[0].tarikh), 'kunjungan terakhir']] },
+      { tajuk: 'Skor terkini setiap konstruk', kepala: ['Konstruk', 'Tarikh', 'Skor', ''], lebar: [0, 26, 20, 48], kanan: [2], baris: data.konstruk.map((k, i) => [namaK(k), tarikhMs(kini[i][1]) || 'Belum dinilai', pct(kini[i][0]), '']), bar: { lajur: 3, nilai: kini.map(x => x[0]) } },
+      { tajuk: `Perkara yang belum dipatuhi (${tidak.length})`, petua: 'Berdasarkan jawapan terkini bagi setiap item.', ...(tidak.length ? { kepala: ['Bil.', 'Perkara', 'Tarikh'], lebar: [14, 0, 26], baris: tidak.map(x => [x.i[0], x.i[1], tarikhMs(x.t)]) } : { teks: ['Tiada.'] }) },
+      { tajuk: 'Semua rekod', kepala: ['ID rekod', 'Tarikh', 'Konstruk', 'Skor'], lebar: [38, 28, 0, 22], kanan: [3], baris: q.map(x => [x.id, tarikhMs(x.tarikh), x.konstruk.flatMap((v, i) => v === null ? [] : [i + 1]).join(', '), pct(x.peratus)]) }]);
+  }
+  const daerah = an.paparan === 'daerah', dalam = s => daerah || s.peringkat === an.paparan, sekolah = an.data.sekolah.filter(dalam), rekod = tempoh.filter(x => dalam(x.sekolah));
+  const ada = sekolah.filter(s => rekod.some(x => x.kod === s.kod)), belum = sekolah.filter(s => !ada.includes(s)), item = itemBelumPatuh(rekod).slice(0, 10);
+  const kump = ['Rendah', 'Menengah'].map(p => { const a = sekolah.filter(s => s.peringkat === p), b = ada.filter(s => s.peringkat === p); return [`Sekolah ${p.toLowerCase()}`, a.length, b.length, b.length / (a.length || 1) * 100]; });
+  const ikut = (i, p) => pct(purataK(rekod.filter(x => x.sekolah.peringkat === p), i)), bil = i => rekod.filter(x => x.konstruk[i] !== null).length;
+  const skorS = ada.map(s => { const q = rekod.filter(x => x.kod === s.kod); return { s, q, v: purata(q.map(x => x.peratus)) }; }).sort((a, b) => a.v - b.v || (a.s.nama < b.s.nama ? -1 : 1));
+  return asas(daerah ? 'Daerah ' + data.daerah : `Sekolah ${an.paparan.toLowerCase()}, Daerah ${data.daerah}`, null, [
+    { angka: [[`${ada.length} / ${sekolah.length}`, `sekolah dibimbing (${pct(ada.length / sekolah.length * 100)})`], [rekod.length, 'rekod bimbingan'], [pct(purata(rekod.map(x => x.peratus))), 'purata skor']] },
+    ...(daerah ? [{ tajuk: 'Liputan mengikut peringkat', kepala: ['Peringkat', 'Sekolah', 'Dibimbing', 'Peratus', ''], lebar: [0, 22, 24, 22, 48], kanan: [1, 2, 3], baris: kump.map(k => [k[0], k[1], k[2], pct(k[3]), '']), bar: { lajur: 4, nilai: kump.map(k => k[3]) } }] : []),
+    { tajuk: 'Purata skor setiap konstruk', petua: 'Dikira daripada rekod yang menggunakan konstruk itu sahaja.', ...(daerah
+      ? { kepala: ['Konstruk', 'Rekod', 'Keseluruhan', 'Rendah', 'Menengah'], lebar: [0, 18, 27, 24, 24], kanan: [1, 2, 3, 4], baris: data.konstruk.map((k, i) => [namaK(k), bil(i), pct(purataK(rekod, i)), ikut(i, 'Rendah'), ikut(i, 'Menengah')]) }
+      : { kepala: ['Konstruk', 'Rekod', 'Purata', ''], lebar: [0, 18, 22, 48], kanan: [1, 2], baris: data.konstruk.map((k, i) => [namaK(k), bil(i), pct(purataK(rekod, i)), '']), bar: { lajur: 3, nilai: data.konstruk.map((k, i) => purataK(rekod, i)) } }) },
+    { tajuk: 'Perkara yang paling kerap belum dipatuhi', petua: 'Bilangan jawapan Tidak daripada jumlah rekod yang menilai perkara itu.', ...(item.length ? { kepala: ['Bil.', 'Perkara', 'Tidak', 'Dinilai', 'Peratus'], lebar: [14, 0, 18, 18, 20], kanan: [2, 3, 4], baris: item.map(x => [x.bil, x.teks, x.tidak, x.dinilai, pct(x.kadar)]) } : { teks: ['Tiada jawapan Tidak dalam tempoh ini.'] }) },
+    ...(an.bulan ? [] : [{ tajuk: 'Rekod bimbingan mengikut bulan', kepala: BULAN, baris: [BULAN.map((_, i) => rekod.filter(x => +x.tarikh.slice(5, 7) === i + 1).length || '-')] }]),
+    { tajuk: 'Skor mengikut sekolah', petua: 'Purata terendah dahulu. Bandingkan dengan berhati-hati jika konstruk yang digunakan berlainan.', kepala: ['Bil.', 'Nama sekolah', 'Rekod', 'Terakhir', 'Purata'], lebar: [12, 0, 18, 26, 20], kanan: [2, 4], baris: skorS.map((x, i) => [i + 1, x.s.nama, x.q.length, tarikhMs(x.q[0].tarikh), pct(x.v)]) },
+    ...(belum.length ? [{ tajuk: `Sekolah yang belum dibimbing (${belum.length})`, kepala: ['Bil.', 'Kod', 'Nama sekolah'], lebar: [12, 24, 0], baris: belum.map((s, i) => [i + 1, s.kod, s.nama]) }] : [])]);
 }
 
 /* ---------- Analisis bimbingan ---------- */
 const BULAN = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
 const PERINGKAT = { Rendah: '#1277a8', Menengah: '#c2560a' };
 const PAPARAN = [['daerah', 'Daerah', 'lokasi'], ['Rendah', 'Sekolah rendah', 'sekolah'], ['Menengah', 'Sekolah menengah', 'K4'], ['sekolah', 'Setiap sekolah', 'senarai']];
-const an = { data: null, paparan: 'daerah', tahun: '', bulan: '', kod: '', semua: false };
+const PAPARAN_URUS = [['pegawai', 'Pegawai', 'orang'], ['rekod', 'Semua rekod', 'K1']];
+const an = { data: null, paparan: 'daerah', tahun: '', bulan: '', kod: '', semua: false, urus: false, id: '', cari: '' };
 const purata = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 const pct = v => v === null ? '–' : v.toLocaleString('ms-MY', { maximumFractionDigits: 1 }) + '%';
 const purataK = (rekod, i) => purata(rekod.map(x => x.konstruk[i]).filter(v => v !== null));
 
+/* Rekod sekolah yang sudah dikeluarkan daripada tab Sekolah tidak dikira. */
+function sediaAnalisis(j, urus) {
+  const peta = Object.fromEntries(j.sekolah.map(s => [s.kod, s]));
+  j.rekod = j.rekod.filter(x => peta[x.kod]).map(x => ({ ...x, sekolah: peta[x.kod] })).sort((a, b) => a.tarikh < b.tarikh ? 1 : a.tarikh > b.tarikh ? -1 : a.id < b.id ? 1 : -1);
+  Object.assign(an, { data: j, urus, paparan: 'daerah', kod: '', id: '', cari: '', semua: false, bulan: '', tahun: j.rekod.length ? j.rekod[0].tarikh.slice(0, 4) : '' });
+}
 async function bukaAnalisis() {
   papar(jalur('Analisis bimbingan', '', 'analisis') + '<div class="lebar isi"><p>Memuatkan rekod…</p></div>' + bawah(`<button class="utama" id="utama" style="flex:1">${ikon('rumah')}Halaman utama</button>`));
   let batal = false;
@@ -614,11 +723,7 @@ async function bukaAnalisis() {
     const j = await panggil('dapatkanAnalisis', token);
     if (batal) return;
     if (j.sesiTamat) return skrinMasuk('Sesi anda sudah tamat. Log masuk semula.', bukaAnalisis);
-    const peta = Object.fromEntries(j.sekolah.map(s => [s.kod, s]));
-    // Rekod sekolah yang sudah dikeluarkan daripada tab Sekolah tidak dikira.
-    j.rekod = j.rekod.filter(x => peta[x.kod]).map(x => ({ ...x, sekolah: peta[x.kod] })).sort((a, b) => a.tarikh < b.tarikh ? 1 : a.tarikh > b.tarikh ? -1 : a.id < b.id ? 1 : -1);
-    an.data = j;
-    an.tahun = j.rekod.length ? j.rekod[0].tarikh.slice(0, 4) : ''; an.bulan = '';
+    sediaAnalisis(j, false);
     skrinAnalisis();
   } catch (x) {
     if (batal) return;
@@ -636,21 +741,30 @@ function itemBelumPatuh(rekod) {
 const relBar = (v, w) => `<div class="rel"><i style="width:${v || 0}%;background:${w}"></i></div>`;
 const kepala = (tajuk, petua) => `<div><h2>${tajuk}</h2>${petua ? `<p class="petua">${petua}</p>` : ''}</div>`;
 
+/* Laporan hanya untuk paparan yang ada rekod; paparan carian tiada laporan. */
+function adaLaporan(tempoh) {
+  if (an.paparan === 'rekod') return tempoh.some(x => x.id === an.id);
+  if (an.paparan === 'sekolah') return tempoh.some(x => x.kod === an.kod);
+  return tempoh.some(x => !PERINGKAT[an.paparan] || x.sekolah.peringkat === an.paparan);
+}
 function skrinAnalisis() {
   const tahun = [...new Set(an.data.rekod.map(x => x.tarikh.slice(0, 4)))];
   const tempoh = an.data.rekod.filter(x => (!an.tahun || x.tarikh.startsWith(an.tahun)) && (!an.bulan || x.tarikh.slice(5, 7) === an.bulan));
-  const p = PAPARAN.find(x => x[0] === an.paparan);
-  papar(`<nav class="tab" aria-label="Paparan analisis"><div class="lebar">${PAPARAN.map(x => `<button data-p="${x[0]}" aria-current="${x === p}">${ikon(x[2])}${x[1]}</button>`).join('')}</div></nav>`
-    + jalur('Analisis bimbingan', p[0] === 'daerah' ? 'Daerah ' + e(data.daerah) : p[1], 'analisis') + `
+  const paparan = an.urus ? [...PAPARAN, ...PAPARAN_URUS] : PAPARAN, p = paparan.find(x => x[0] === an.paparan);
+  papar(`<nav class="tab" aria-label="Paparan analisis"><div class="lebar">${paparan.map(x => `<button data-p="${x[0]}" aria-current="${x === p}">${ikon(x[2])}${x[1]}</button>`).join('')}</div></nav>`
+    + jalur(an.urus ? 'Analisis keseluruhan' : 'Analisis bimbingan', p[0] === 'daerah' ? 'Daerah ' + e(data.daerah) : p[1], 'analisis') + `
   <div class="lebar isi"><div class="pilih2"><div class="medan"><label for="tahun">Tahun</label><select id="tahun"><option value="">Semua tahun</option>${tahun.map(t => `<option ${t === an.tahun ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
     <div class="medan"><label for="bulan">Bulan</label><select id="bulan"><option value="">Semua bulan</option>${BULAN.map((b, i) => { const n = String(i + 1).padStart(2, '0'); return `<option value="${n}" ${n === an.bulan ? 'selected' : ''}>${b}</option>`; }).join('')}</select></div></div>
-    ${an.paparan === 'sekolah' ? analisisSekolah(tempoh) : analisisKumpulan(tempoh)}
-  </div>` + bawah(`<button class="utama" id="utama" style="flex:1">${ikon('rumah')}Halaman utama</button>`));
+    ${adaLaporan(tempoh) ? `<div class="aksi">${butangPdf('laporan')}</div>` : ''}
+    ${({ sekolah: analisisSekolah, pegawai: analisisPegawai, rekod: analisisRekod }[an.paparan] || analisisKumpulan)(tempoh)}
+  </div>` + bawah(`${an.urus ? `<button class="kedua" id="menu" style="flex:1">${ikon('perisai')}Menu</button>` : ''}<button class="utama" id="utama" style="flex:1">${ikon('rumah')}Halaman utama</button>`));
   const t = $('[data-p][aria-current=true]'); t.parentNode.scrollLeft = Math.max(0, t.offsetLeft - 60);
   $('#utama').onclick = skrinUtama;
+  ikatPdf(() => laporanAnalisis(tempoh));
+  if (an.urus) ikatPengurusan(tempoh);
   $('#tahun').onchange = ev => { an.tahun = ev.target.value; skrinAnalisis(); };
   $('#bulan').onchange = ev => { an.bulan = ev.target.value; skrinAnalisis(); };
-  skrin.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { an.paparan = b.dataset.p; an.semua = false; an.kod = ''; skrinAnalisis(); });
+  skrin.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { an.paparan = b.dataset.p; an.semua = false; an.kod = ''; an.id = ''; an.cari = ''; skrinAnalisis(); });
   skrin.querySelectorAll('[data-sek]').forEach(b => b.onclick = () => { an.paparan = 'sekolah'; an.kod = b.dataset.sek; skrinAnalisis(); });
   if ($('#semua')) $('#semua').onclick = () => { const y = scrollY; an.semua = true; skrinAnalisis(); window.scrollTo(0, y); };
   if ($('#tukar')) $('#tukar').onclick = () => { an.kod = ''; skrinAnalisis(); $('#cariA').focus(); };
@@ -696,14 +810,15 @@ function analisisKumpulan(tempoh) {
     <div>${barisSekolah(rekod, ada, an.semua ? undefined : 10)}</div>${!an.semua && ada.length > 10 ? `<button class="kedua" id="semua">Tunjukkan semua ${ada.length} sekolah</button>` : ''}
     ${belum.length ? senaraiBelum : '<p>Semua sekolah telah dibimbing dalam tempoh ini.</p>'}</section>`;
 }
+/* Jawapan terkini bagi setiap item, kerana setiap kunjungan mungkin menggunakan konstruk yang berlainan. */
+const tidakTerkini = q => data.konstruk.flatMap(itemK).flatMap((i, n) => { const x = q.find(y => y.jawapan[n] !== '-'); return x && x.jawapan[n] === 'T' ? [{ i, t: x.tarikh }] : []; });
 function analisisSekolah(tempoh) {
   const s = an.data.sekolah.find(x => x.kod === an.kod);
   if (!s) return `<div class="medan"><label for="cariA">${ikon('sekolah')}Nama sekolah</label><input type="search" id="cariA" placeholder="Taip nama atau kod sekolah" autocomplete="off"></div><div id="hasilA"></div>`;
-  const q = tempoh.filter(x => x.kod === s.kod), semua = data.konstruk.flatMap(itemK);
+  const q = tempoh.filter(x => x.kod === s.kod);
   const kad = `<div class="terpilih"><div><b>${e(s.nama)}</b><div class="petua">${e(s.kod)} · Sekolah ${s.peringkat.toLowerCase()}</div></div><button class="pautan" id="tukar">Tukar</button></div>`;
   if (!q.length) return kad + '<p class="mesej">Sekolah ini tiada rekod bimbingan dalam tempoh yang dipilih.</p>';
-  // Jawapan terkini bagi setiap item, kerana setiap kunjungan mungkin menggunakan konstruk yang berlainan.
-  const tidak = semua.flatMap((i, n) => { const x = q.find(y => y.jawapan[n] !== '-'); return x && x.jawapan[n] === 'T' ? [{ i, t: x.tarikh }] : []; });
+  const tidak = tidakTerkini(q);
   return `${kad}
   <div class="angka"><div><b>${q.length}</b>rekod bimbingan</div><div><b>${pct(purata(q.map(x => x.peratus)))}</b>purata skor</div><div><b style="font-size:22px;line-height:33px">${tarikhMs(q[0].tarikh)}</b>kunjungan terakhir</div></div>
   <section class="seksyen">${kepala('Skor terkini setiap konstruk')}<div class="bar">${data.konstruk.map((k, i) => {
@@ -711,6 +826,179 @@ function analisisSekolah(tempoh) {
     return `<div style="--w:${WARNA[k.no]}"><div class="t"><span>${ikon('K' + k.no)}${k.no}. ${e(k.nama)}</span><b>${pct(v)}</b></div>${x.length ? relBar(v, WARNA[k.no]) : ''}<span class="petua">${x.length ? tarikhMs(x[0].tarikh) + (d === null ? '' : Math.abs(d) < .05 ? ' · sama dengan kunjungan sebelumnya' : ` · ${d > 0 ? 'naik' : 'turun'} ${nombor(Math.round(Math.abs(d) * 10) / 10)} mata peratus`) : 'Belum dinilai'}</span></div>`; }).join('')}</div></section>
   <section class="seksyen">${kepala(`Perkara yang belum dipatuhi (${tidak.length})`, 'Berdasarkan jawapan terkini bagi setiap item.')}${tidak.length ? `<ul class="senarai">${tidak.map(x => `<li><b>${x.i[0]}</b><span>${e(x.i[1])}<span class="petua" style="display:block">${tarikhMs(x.t)}</span></span></li>`).join('')}</ul>` : ''}</section>
   <section class="seksyen">${kepala('Semua rekod')}<div>${q.map(x => `<div class="baris"><span>${tarikhMs(x.tarikh)}</span><b>${pct(x.peratus)}</b><small>${e(x.id)} · Konstruk ${x.konstruk.flatMap((v, i) => v === null ? [] : [i + 1]).join(', ')}</small></div>`).join('')}</div></section>`;
+}
+
+/* ---------- Menu Admin dan menu Timbalan ---------- */
+let pin = '';
+const namaMenu = () => ({ Admin: 'Menu Admin', Timbalan: 'Menu Timbalan Pembelajaran' })[data.saya.peranan] || '';
+async function bukaPengurusan() {
+  papar(jalur(namaMenu(), '', 'perisai') + '<div class="lebar isi"><p>Memuatkan rekod…</p></div>' + bawah(`<button class="utama" id="utama" style="flex:1">${ikon('rumah')}Halaman utama</button>`));
+  let batal = false;
+  $('#utama').onclick = () => { batal = true; skrinUtama(); };
+  const isi = skrin.querySelector('.isi');
+  try {
+    const j = await panggil('dapatkanPengurusan', token, pin);
+    if (batal) return;
+    if (j.sesiTamat) return skrinMasuk('Sesi anda sudah tamat. Log masuk semula.', () => namaMenu() ? bukaPengurusan() : skrinUtama());
+    if (j.perluPin) {
+      pin = '';
+      isi.innerHTML = `<form id="borangPin" style="display:grid;gap:18px">${j.mesej ? `<p class="mesej" role="alert">${e(j.mesej)}</p>` : ''}<div class="medan"><label for="pin">${ikon('kunci')}PIN ${namaMenu().replace('Menu ', '')}</label><input type="password" id="pin" autocomplete="off" required></div><button class="utama">Buka menu${ikon('kanan', 'hujung')}</button></form>`;
+      $('#pin').focus();
+      $('#borangPin').onsubmit = ev => { ev.preventDefault(); pin = $('#pin').value.trim(); bukaPengurusan(); };
+      return;
+    }
+    if (!j.ok) { isi.innerHTML = `<p class="mesej" role="alert">${e(j.mesej)}</p>`; return; }
+    sediaAnalisis(j, true);
+    skrinPengurusan();
+  } catch (x) {
+    if (batal) return;
+    isi.innerHTML = '<p class="mesej" role="alert">Rekod tidak dapat dimuatkan. Semak sambungan internet dan cuba lagi.</p><button class="kedua" id="cuba">Cuba lagi</button>';
+    $('#cuba').onclick = bukaPengurusan;
+  }
+}
+function skrinPengurusan() {
+  const admin = an.data.peranan === 'Admin', thn = an.data.rekod.length ? an.data.rekod[0].tarikh.slice(0, 4) : hariIni().slice(0, 4);
+  const rekod = an.data.rekod.filter(x => x.tarikh.startsWith(thn)), dibimbing = new Set(rekod.map(x => x.kod)).size;
+  const pilih = (id, gambar, warna, nama, teks) => `<button data-menu="${id}" style="--w:${warna}"><span class="no">${ikon(gambar)}</span><span><b>${nama}</b><small>${teks}</small></span>${ikon('kanan')}</button>`;
+  papar(jalur(namaMenu(), e(data.saya.nama), 'perisai') + `
+  <div class="lebar isi">
+    <section class="seksyen">${kepala('Ringkasan tahun ' + thn)}
+    <div class="angka"><div><b>${dibimbing} <small>/ ${an.data.sekolah.length}</small></b>sekolah dibimbing</div><div><b>${rekod.length}</b>rekod bimbingan</div><div><b>${pct(purata(rekod.map(x => x.peratus)))}</b>purata skor</div></div></section>
+    <div class="kons menu">
+      ${pilih('daerah', 'analisis', WARNA[1], 'Analisis keseluruhan', 'Daerah, sekolah rendah, sekolah menengah dan setiap sekolah')}
+      ${pilih('pegawai', 'orang', WARNA[4], 'Analisis pegawai', 'Bilangan rekod dan sekolah yang dibimbing oleh setiap pegawai')}
+      ${pilih('rekod', 'K1', WARNA[3], 'Semua rekod', 'Skor, perkara yang belum dipatuhi dan catatan pegawai')}
+      ${pilih('muat', 'muat', WARNA[2], 'Muat turun rekod', 'Fail CSV untuk dibuka dalam Excel')}
+      ${admin ? pilih('pengguna', 'kunci', WARNA[5], 'Urus senarai pegawai', 'Tambah, kemas kini atau buang pegawai') : ''}
+    </div>
+  </div>` + bawah(`<button class="utama" id="utama" style="flex:1">${ikon('rumah')}Halaman utama</button>`));
+  $('#utama').onclick = skrinUtama;
+  skrin.querySelectorAll('[data-menu]').forEach(b => b.onclick = () => {
+    const m = b.dataset.menu;
+    if (m === 'muat') return muatTurun(an.data.rekod);
+    if (m === 'pengguna') return skrinPengguna();
+    Object.assign(an, { paparan: m, kod: '', id: '', cari: '', semua: false });
+    skrinAnalisis();
+  });
+}
+const LABEL_PERANAN = { Admin: 'Admin', Timbalan: 'Timbalan Pembelajaran', Pegawai: 'Pegawai' };
+const PERLU_PIN = () => `<p class="mesej">Untuk mengubah senarai pegawai atau memadam rekod, isi <b>PIN_ADMIN</b> (sekurang-kurangnya 6 aksara) dalam tab Tetapan di <a href="${e(an.data.pautanSheet)}" target="_blank" rel="noopener">Google Sheet</a>, kemudian buka semula menu ini.</p>`;
+/* Menjalankan tindakan Admin, kemudian memuatkan semula data. Memulangkan mesej ralat, atau '' jika berjaya. */
+async function tindakan(fungsi, ...hujah) {
+  try {
+    const j = await panggil(fungsi, token, pin, ...hujah);
+    if (j.sesiTamat) { skrinMasuk('Sesi anda sudah tamat. Log masuk semula.', () => namaMenu() ? bukaPengurusan() : skrinUtama()); return null; }
+    if (!j.ok) return j.mesej || 'PIN diperlukan. Buka semula menu.';
+    const b = await panggil('dapatkanPengurusan', token, pin);
+    if (b.ok) { const { paparan, tahun, bulan, cari } = an; sediaAnalisis(b, true); Object.assign(an, { paparan, tahun, bulan, cari }); }
+    return '';
+  } catch (x) { return 'Tiada maklum balas daripada pelayan. Buka semula menu untuk menyemak sama ada perubahan telah disimpan.'; }
+}
+function skrinPengguna(berjaya) {
+  const p = an.data.pegawai, boleh = an.data.bolehUrus;
+  papar(jalur('Urus senarai pegawai', '', 'kunci', WARNA[5]) + `
+  <div class="lebar isi">
+    ${berjaya ? `<p class="mesej baik" role="status">${e(berjaya)}</p>` : ''}
+    ${boleh ? `<button class="utama" id="tambahP">${ikon('tambah')}Tambah pegawai</button><p class="petua">Tekan nama pegawai untuk mengemas kini atau membuangnya.</p>` : PERLU_PIN()}
+    ${Object.keys(LABEL_PERANAN).map(k => { const s = p.filter(x => x.peranan === k); return `<section class="seksyen">${kepala(`${LABEL_PERANAN[k]} (${s.length})`)}<div>${s.map(x => `<button class="baris" data-baris="${x.baris}" ${boleh ? '' : 'disabled style="opacity:1"'}><span>${e(x.nama)}</span>${x.emel ? '' : '<b class="bahaya">Tiada e-mel</b>'}<small>${e([x.emel, x.jawatan].filter(Boolean).join(' · ') || 'Tidak boleh log masuk')}</small></button>`).join('') || '<p class="petua">Belum ditetapkan.</p>'}</div></section>`; }).join('')}
+  </div>` + bawah(`<button class="utama" id="menu" style="flex:1">${ikon('kiri')}Kembali ke menu</button>`));
+  $('#menu').onclick = skrinPengurusan;
+  if (boleh) {
+    $('#tambahP').onclick = () => borangPegawai(null);
+    skrin.querySelectorAll('[data-baris]').forEach(b => b.onclick = () => borangPegawai(p.find(x => x.baris === +b.dataset.baris)));
+  }
+}
+function borangPegawai(p) {
+  const v = p || { nama: '', emel: '', jawatan: '', peranan: 'Pegawai' }, diri = p && p.emel === data.saya.emel;
+  papar(jalur(p ? 'Kemas kini pegawai' : 'Tambah pegawai', '', 'orang', WARNA[5]) + `
+  <form class="lebar isi" id="borangP">
+    <p class="mesej" role="alert" id="ralatP" hidden></p>
+    <div class="medan"><label for="pNama">${ikon('orang')}Nama pegawai</label><input type="text" id="pNama" value="${e(v.nama)}" maxlength="150" autocomplete="off" required></div>
+    <div class="medan"><label for="pEmel">${ikon('emel')}E-mel</label><input type="email" id="pEmel" value="${e(v.emel)}" autocomplete="off" autocapitalize="none" required ${diri ? 'readonly' : ''}></div>
+    <div class="medan"><label for="pJawatan">${ikon('kerja')}Jawatan (pilihan)</label><input type="text" id="pJawatan" value="${e(v.jawatan)}" maxlength="150" list="lJawatanP" autocomplete="off"><datalist id="lJawatanP">${data.jawatan.map(x => `<option value="${e(x)}">`).join('')}</datalist></div>
+    <div class="medan"><label for="pPeranan">${ikon('perisai')}Peranan</label><select id="pPeranan" ${diri ? 'disabled' : ''}>${Object.entries(LABEL_PERANAN).map(x => `<option value="${x[0]}" ${x[0] === v.peranan ? 'selected' : ''}>${x[1]}</option>`).join('')}</select>${diri ? '<span class="petua">E-mel dan peranan akaun anda sendiri hanya boleh ditukar dalam Google Sheet.</span>' : ''}</div>
+    <button class="utama" id="simpanP">Simpan</button>
+    ${p && !diri ? '<button type="button" class="pautan bahaya" id="buangP">Buang daripada senarai</button><p class="petua">Pegawai yang dibuang tidak boleh log masuk lagi. Rekod bimbingannya kekal.</p>' : ''}
+  </form>` + bawah(`<button class="kedua" id="batal" style="flex:1">Batal</button>`));
+  $('#batal').onclick = () => skrinPengguna();
+  const hantar = async (jenis, isi, mesej) => {
+    const butang = skrin.querySelectorAll('button'); butang.forEach(b => b.disabled = true); $('#simpanP').textContent = 'Menyimpan…';
+    const ralat = await tindakan('urusPegawai', jenis, { ...isi, baris: p ? p.baris : 0, emelAsal: v.emel, namaAsal: v.nama });
+    if (ralat === null) return;
+    if (!ralat) return skrinPengguna(mesej);
+    butang.forEach(b => b.disabled = false); $('#simpanP').textContent = 'Simpan';
+    $('#ralatP').textContent = ralat; $('#ralatP').hidden = false; window.scrollTo(0, 0);
+  };
+  $('#borangP').onsubmit = ev => { ev.preventDefault(); const nama = $('#pNama').value.trim(); hantar(p ? 'kemas' : 'tambah', { nama, emel: $('#pEmel').value.trim(), jawatan: $('#pJawatan').value.trim(), peranan: $('#pPeranan').value }, `${nama} telah ${p ? 'dikemas kini' : 'ditambah'}.`); };
+  if ($('#buangP')) $('#buangP').onclick = ev => {
+    const b = ev.target;
+    if (!b.dataset.pasti) { b.dataset.pasti = 1; b.textContent = 'Tekan sekali lagi untuk membuang ' + v.nama; return; }
+    hantar('buang', {}, v.nama + ' telah dibuang daripada senarai.');
+  };
+}
+function kumpulPegawai(tempoh) {
+  // Dikumpulkan mengikut e-mel; pegawai yang sudah dikeluarkan daripada tab Pegawai masih dikira.
+  const senarai = an.data.pegawai.map(p => ({ ...p, q: [] })), luar = {};
+  tempoh.forEach(x => {
+    const kunci = x.emel || x.pegawai;
+    const p = senarai.find(y => y.emel && y.emel === x.emel) || (luar[kunci] = luar[kunci] || { nama: x.pegawai || x.emel, emel: x.emel, lama: true, q: [] });
+    p.q.push(x);
+  });
+  const ada = [...senarai, ...Object.values(luar)].filter(p => p.q.length).sort((a, b) => b.q.length - a.q.length || (a.nama < b.nama ? -1 : 1));
+  const belum = senarai.filter(p => !p.q.length && p.peranan === 'Pegawai');
+  return { ada, belum };
+}
+function analisisPegawai(tempoh) {
+  const { ada, belum } = kumpulPegawai(tempoh), maks = ada.length ? ada[0].q.length : 1;
+  return `
+  <div class="angka"><div><b>${ada.length}</b>pegawai menghantar rekod</div><div><b>${tempoh.length}</b>rekod bimbingan</div><div><b>${belum.length}</b>pegawai tanpa rekod</div></div>
+  <section class="seksyen">${kepala('Rekod mengikut pegawai', 'Bilangan rekod sahaja. Tekan nama pegawai untuk melihat rekodnya.')}
+    ${ada.length ? `<div>${ada.map(p => `<button class="baris" data-peg="${e(p.nama)}"><span>${e(p.nama)}</span><b>${p.q.length} rekod</b><small>${relBar(p.q.length / maks * 100, WARNA[4])}${new Set(p.q.map(x => x.kod)).size} sekolah · Terakhir ${tarikhMs(p.q[0].tarikh)}${p.lama ? ' · tiada dalam senarai pegawai semasa' : ''}</small></button>`).join('')}</div>` : '<p class="mesej">Tiada rekod bimbingan dalam tempoh ini.</p>'}</section>
+  ${belum.length ? `<details><summary>Pegawai yang belum menghantar rekod (${belum.length})</summary>${belum.map(p => `<div class="baris"><span>${e(p.nama)}</span></div>`).join('')}</details>` : ''}`;
+}
+function analisisRekod(tempoh) {
+  const x = an.id && tempoh.find(y => y.id === an.id);
+  if (!x) return `<div class="medan"><label for="cariR">${ikon('senarai')}Cari rekod</label><input type="search" id="cariR" placeholder="Nama sekolah, pegawai atau ID rekod" value="${e(an.cari)}" autocomplete="off"></div><div id="hasilR"></div><button class="kedua" id="muat">${ikon('muat')}Muat turun rekod tempoh ini</button>`;
+  const tidak = data.konstruk.flatMap(itemK).filter((i, n) => x.jawapan[n] === 'T'), catat = ['1', '2', '3', '4', '5 dan 6'].map((k, i) => [k, x.catatan[i]]).filter(k => k[1]);
+  return `<button class="pautan" id="balik" style="justify-self:start">${ikon('kiri')}Semua rekod</button>
+  <div><h2>${e(x.sekolah.nama)}</h2><p class="petua">${e(x.id)} · ${tarikhMs(x.tarikh)} · ${e(x.pegawai)}</p></div>
+  <div class="angka"><div><b>${pct(x.peratus)}</b>skor keseluruhan</div><div><b>${tidak.length}</b>perkara belum dipatuhi</div></div>
+  <section class="seksyen">${kepala('Skor setiap konstruk')}<div class="bar">${data.konstruk.map((k, i) => x.konstruk[i] === null ? '' : `<div style="--w:${WARNA[k.no]}"><div class="t"><span>${ikon('K' + k.no)}${k.no}. ${e(k.nama)}</span><b>${pct(x.konstruk[i])}</b></div>${relBar(x.konstruk[i], WARNA[k.no])}${x.fokus[i] ? `<span class="petua">${e(k.fokus)}: ${e(x.fokus[i])}</span>` : ''}</div>`).join('')}</div></section>
+  <section class="seksyen">${kepala(`Perkara yang belum dipatuhi (${tidak.length})`)}${tidak.length ? `<ul class="senarai">${tidak.map(i => `<li><b>${i[0]}</b><span>${e(i[1])}</span></li>`).join('')}</ul>` : ''}</section>
+  <section class="seksyen">${kepala('Catatan pegawai')}${catat.length ? catat.map(k => `<div><b>Konstruk ${k[0]}</b><p style="white-space:pre-wrap">${e(k[1])}</p></div>`).join('') : '<p class="petua">Tiada catatan.</p>'}</section>
+  ${an.data.peranan !== 'Admin' ? '' : an.data.bolehUrus ? '<section class="seksyen"><p class="mesej" role="alert" id="ralatR" hidden></p><button class="padam" id="padam">Padam rekod ini</button><p class="petua">Rekod dikeluarkan daripada analisis dan dipindahkan ke tab Rekod Dipadam dalam Google Sheet.</p></section>' : PERLU_PIN()}`;
+}
+function ikatPengurusan(tempoh) {
+  $('#menu').onclick = skrinPengurusan;
+  skrin.querySelectorAll('[data-peg]').forEach(b => b.onclick = () => { Object.assign(an, { paparan: 'rekod', cari: b.dataset.peg, semua: false }); skrinAnalisis(); });
+  if ($('#balik')) $('#balik').onclick = () => { an.id = ''; skrinAnalisis(); };
+  if ($('#padam')) $('#padam').onclick = async ev => {
+    const b = ev.target;
+    if (!b.dataset.pasti) { b.dataset.pasti = 1; b.textContent = `Tekan sekali lagi untuk memadam ${an.id}`; return; }
+    b.disabled = true; b.textContent = 'Memadam…';
+    const ralat = await tindakan('padamRekod', an.id);
+    if (ralat === null) return;
+    if (!ralat) { an.id = ''; return skrinAnalisis(); }
+    $('#ralatR').textContent = ralat; $('#ralatR').hidden = false; b.disabled = false; delete b.dataset.pasti; b.textContent = 'Padam rekod ini';
+  };
+  if (!$('#cariR')) return;
+  const tapis = () => { const k = an.cari.toLowerCase().split(/\s+/).filter(Boolean); return tempoh.filter(x => { const t = `${x.id} ${x.kod} ${x.sekolah.nama} ${x.pegawai}`.toLowerCase(); return k.every(w => t.includes(w)); }); };
+  const lukis = () => {
+    const s = tapis();
+    $('#hasilR').innerHTML = `<p class="petua">${s.length} rekod</p>${s.slice(0, an.semua ? undefined : 30).map(x => `<button class="baris" data-id="${e(x.id)}"><span>${e(x.sekolah.nama)}</span><b>${pct(x.peratus)}</b><small>${tarikhMs(x.tarikh)} · ${e(x.pegawai)} · Konstruk ${x.konstruk.flatMap((v, i) => v === null ? [] : [i + 1]).join(', ')}</small></button>`).join('')}${!an.semua && s.length > 30 ? '<button class="pautan" id="lagi">Tunjukkan semua</button>' : ''}`;
+  };
+  lukis();
+  $('#cariR').oninput = () => { an.cari = $('#cariR').value; an.semua = false; lukis(); };
+  $('#hasilR').onclick = ev => { if (ev.target.closest('#lagi')) { an.semua = true; return lukis(); } const b = ev.target.closest('[data-id]'); if (b) { an.id = b.dataset.id; skrinAnalisis(); } };
+  $('#muat').onclick = () => muatTurun(tapis());
+}
+function muatTurun(rekod) {
+  const semua = data.konstruk.flatMap(itemK);
+  // Petikan tunggal di hadapan menghalang Excel daripada menjalankan teks sebagai formula.
+  const sel = v => { const t = v === null || v === undefined ? '' : typeof v === 'number' ? String(Math.round(v * 100) / 100) : String(v).replace(/^[=+\-@\t\r]/, "'$&"); return '"' + t.replace(/"/g, '""') + '"'; };
+  const baris = [['ID Rekod', 'Tarikh', 'Kod Sekolah', 'Nama Sekolah', 'Peringkat', 'Pegawai', 'Skor (%)', ...data.konstruk.map(k => `Konstruk ${k.no} (%)`), 'Item belum dipatuhi', 'Catatan'],
+    ...rekod.map(x => [x.id, tarikhMs(x.tarikh), x.kod, x.sekolah.nama, x.sekolah.peringkat, x.pegawai, x.peratus, ...x.konstruk, semua.filter((i, n) => x.jawapan[n] === 'T').map(i => i[0]).join('; '), x.catatan.map((c, i) => c && `K${['1', '2', '3', '4', '5 & 6'][i]}: ${c}`).filter(Boolean).join('\n')])];
+  muatFail(new Blob(['\ufeff' + baris.map(b => b.map(sel).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }), `rekod-iok-${hariIni()}.csv`);
 }
 
 if (window.URL_PELAYAN && !/^https?:\/\/.+/.test(window.URL_PELAYAN)) papar(jalur('Sistem belum disambungkan', 'Pentadbir perlu menampal pautan /exec dalam fail tetapan.js.', 'kunci'));
