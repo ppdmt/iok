@@ -373,7 +373,13 @@ function paparPasang() {
 }
 window.addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); gesaanPasang = ev; paparPasang(); });
 window.addEventListener('appinstalled', () => { gesaanPasang = null; const k = $('#pasang'); if (k) k.hidden = true; });
-if (window.URL_PELAYAN && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+const VERSI = '5';
+if (window.URL_PELAYAN && 'serviceWorker' in navigator) {
+  // Versi baharu dibuka terus, kecuali semasa borang, menu atau log masuk sedang digunakan.
+  const adaLama = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (adaLama && !r && $('#baharu')) location.reload(); });
+  navigator.serviceWorker.register('sw.js').then(d => document.addEventListener('visibilitychange', () => { if (!document.hidden) { d.update().catch(() => {}); if (data && !r && $('#baharu')) muat().catch(() => {}); } })).catch(() => {});
+}
 
 /* ---------- Halaman utama ---------- */
 function skrinUtama() {
@@ -395,6 +401,7 @@ function skrinUtama() {
     ${draf.length ? `<section><h2>Belum dihantar</h2>${draf.map(kad).join('')}</section>` : ''}
     ${hantar.length ? `<section><h2>Sudah dihantar dari peranti ini</h2>${hantar.map(kad).join('')}</section>` : ''}
     ${punya.length ? '' : '<p class="petua">Draf dan rekod yang anda hantar dari peranti ini akan disenaraikan di sini.</p>'}
+    <p class="petua">Versi ${VERSI} · Peranan: ${{ Admin: 'Admin', Timbalan: 'Timbalan Pembelajaran' }[data.saya.peranan] || 'Pegawai'}</p>
   </div>`);
   paparPasang();
   $('#keluar').onclick = logKeluar;

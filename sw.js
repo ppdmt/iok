@@ -1,5 +1,5 @@
 /* Menyimpan halaman supaya aplikasi boleh dibuka tanpa internet. Data rekod tidak disimpan di sini. */
-const SIMPANAN = 'iok-v4';
+const SIMPANAN = 'iok-v5';
 const HALAMAN = ['./', 'tetapan.js', 'babak.js', 'laporan.js', 'latar-kecil.webp', 'latar-lebar.webp', 'manifest.webmanifest', 'ikon-192.png', 'ikon-512.png', 'ikon-apple.png'];
 
 self.addEventListener('install', ev => {
